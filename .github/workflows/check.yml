@@ -1,0 +1,19 @@
+name: Catalogue checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate data and generated pages
+        run: python3 scripts/catalogue.py
+      - name: Run offline tests
+        run: python3 -m unittest discover -s tests -v

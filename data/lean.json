@@ -1,0 +1,116 @@
+[
+  {
+    "id": "lu-wang",
+    "repository": "sichen-wang/diagonal-ramsey-numbers",
+    "commit": "5ec98f470c43be747ea638f796d1494f9b4c0177",
+    "path": "lean/src/RamseyCurrent/Main.lean",
+    "declaration": "RamseyCurrent.current_diagonal_pow",
+    "trust": "unspecified",
+    "review": "source inspected",
+    "audit": "lean/src/RamseyCurrent/Audit.lean",
+    "replayed": false
+  },
+  {
+    "id": "zbs",
+    "repository": "w2ll2am/diagonal-ramsey",
+    "commit": "c2875f33a9d5c89f71c68f51b5767550570b5603",
+    "path": "SharpBound.lean",
+    "declaration": "DiagRamsey.diagonal_le_3p4986238_pow",
+    "trust": "standard",
+    "review": "audit script inspected",
+    "audit": "FinalCheck.lean",
+    "replayed": false
+  },
+  {
+    "id": "subthree",
+    "repository": "wamlat/swarm-math",
+    "commit": "f1ae579423838533405f9c3c84d616667760427a",
+    "path": "diagonal-ramsey-2.9921/RamseyLean/Subthree/RamseyBound.lean",
+    "declaration": "Subthree.ramsey_29921",
+    "trust": "standard",
+    "review": "audit output inspected",
+    "audit": "diagonal-ramsey-2.9921/RamseyLean/Checks/result.txt",
+    "replayed": false
+  },
+  {
+    "id": "tanaka",
+    "repository": "truth-mines/diagonal-ramsey-bound",
+    "commit": "d4c86f1d9d70b650e6f0175f1dd542f06734247d",
+    "path": "DiagonalRamseyImpl/Export.lean",
+    "declaration": "DiagonalRamsey.diagonal_ramsey",
+    "trust": "standard",
+    "review": "author report",
+    "replayed": false
+  },
+  {
+    "id": "row",
+    "repository": "macklpgr/ramsey-row-bounds",
+    "commit": "aec1c320224a2c680c4e7888e0b5377e377dec1f",
+    "path": "lean/Endpoint.lean",
+    "declaration": "DiagonalRamseyImpl.Astra.Direct.precisionRamsey",
+    "trust": "standard",
+    "review": "author report",
+    "replayed": false
+  },
+  {
+    "id": "pooled",
+    "repository": "macklpgr/ramsey-pooled-prices",
+    "commit": "7d6658d7ac5511deeae0b3347d764a5555c1f050",
+    "path": "revision3/Window/Final.lean",
+    "declaration": "Heat.Schedule.diagonal",
+    "trust": "native (8)",
+    "review": "audit output inspected",
+    "audit": "revision3/output/final-audit.txt",
+    "replayed": false
+  },
+  {
+    "id": "exact-3-3",
+    "repository": "mayankkejriwal/small-ramsey-lean",
+    "commit": "8b95565298eb8dc503310ae7ba4ee92bc1373f85",
+    "path": "SmallRamsey/Ramsey.lean",
+    "declaration": "ramsey_3_3",
+    "trust": "standard",
+    "review": "author report",
+    "replayed": false
+  },
+  {
+    "id": "exact-3-4",
+    "repository": "mayankkejriwal/small-ramsey-lean",
+    "commit": "8b95565298eb8dc503310ae7ba4ee92bc1373f85",
+    "path": "SmallRamsey/RamseySmall.lean",
+    "declaration": "ramsey_3_4",
+    "trust": "standard",
+    "review": "author report",
+    "replayed": false
+  },
+  {
+    "id": "exact-3-5",
+    "repository": "mayankkejriwal/small-ramsey-lean",
+    "commit": "8b95565298eb8dc503310ae7ba4ee92bc1373f85",
+    "path": "SmallRamsey/RamseyTable.lean",
+    "declaration": "ramsey_3_5",
+    "trust": "standard",
+    "review": "author report",
+    "replayed": false
+  },
+  {
+    "id": "exact-3-6",
+    "repository": "mayankkejriwal/small-ramsey-lean",
+    "commit": "8b95565298eb8dc503310ae7ba4ee92bc1373f85",
+    "path": "SmallRamsey/RamseyR36.lean",
+    "declaration": "ramsey_3_6",
+    "trust": "standard",
+    "review": "author report",
+    "replayed": false
+  },
+  {
+    "id": "exact-4-4",
+    "repository": "mayankkejriwal/small-ramsey-lean",
+    "commit": "8b95565298eb8dc503310ae7ba4ee92bc1373f85",
+    "path": "SmallRamsey/RamseySmall.lean",
+    "declaration": "ramsey_4_4",
+    "trust": "standard",
+    "review": "author report",
+    "replayed": false
+  }
+]

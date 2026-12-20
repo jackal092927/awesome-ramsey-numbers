@@ -1,0 +1,32 @@
+[
+  {
+    "graph": "3-13-60-1",
+    "sha256": "011a5fc320912fd591aa001729a58c2f1903f8122beca5e3159c68456f2b7cec",
+    "edges": 349,
+    "checked": "2026-12-20"
+  },
+  {
+    "graph": "3-17-92-1",
+    "sha256": "04371028def5bf5e4f44d9b7ad6c1ac099cf2e1d7fa9849967a704456af04fef",
+    "edges": 723,
+    "checked": "2026-12-20"
+  },
+  {
+    "graph": "3-18-100-1",
+    "sha256": "f724d8ed3dec4b58c9b18fd9710a4e57a8150332e3ef25adfb0cff51b2d39c8e",
+    "edges": 825,
+    "checked": "2026-12-20"
+  },
+  {
+    "graph": "4-15-163-1",
+    "sha256": "61783d9e8d2bd9119186c1cb73a90a5011ec2f7ab23b8626e26f86b9d184a80b",
+    "edges": 3856,
+    "checked": "2026-12-20"
+  },
+  {
+    "graph": "6-8-137-1",
+    "sha256": "85121b3b6fd95725220e55e743a85a40c492c64140a858419736ccba2263c359",
+    "edges": 4080,
+    "checked": "2026-12-20"
+  }
+]
