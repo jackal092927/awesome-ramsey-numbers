@@ -1,0 +1,47 @@
+name: Website
+# Manual until launch, so that merging to main never publishes the site.
+# At launch, restore the push trigger below. docs/PUBLISHING.md lists the steps.
+on:
+  workflow_dispatch:
+  # push:
+  #   branches: [main]
+  #   paths: [site/**, assets/**, data/**, scripts/progress.py, .github/workflows/pages.yml]
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check that the site data is current
+        run: python3 scripts/progress.py
+      - name: Render the social card
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends fonts-inter >/dev/null
+          google-chrome --headless=new --disable-gpu --hide-scrollbars --window-size=1280,640 \
+            --screenshot="$PWD/assets/social-card.png" "file://$PWD/assets/social-card.svg"
+      - name: Assemble the site
+        run: |
+          mkdir _site
+          cp site/* _site/
+          cp assets/social-card.png _site/social-card.png
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

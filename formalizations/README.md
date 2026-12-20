@@ -22,6 +22,8 @@ $R(3,5)=14$ | [`ramsey_3_5`](https://github.com/mayankkejriwal/small-ramsey-lean
 $R(3,6)=18$ | [`ramsey_3_6`](https://github.com/mayankkejriwal/small-ramsey-lean/blob/8b95565298eb8dc503310ae7ba4ee92bc1373f85/SmallRamsey/RamseyR36.lean) | Standard axioms | [author report](https://github.com/mayankkejriwal/small-ramsey-lean/tree/8b95565298eb8dc503310ae7ba4ee92bc1373f85)
 $R(4,4)=18$ | [`ramsey_4_4`](https://github.com/mayankkejriwal/small-ramsey-lean/blob/8b95565298eb8dc503310ae7ba4ee92bc1373f85/SmallRamsey/RamseySmall.lean) | Standard axioms | [author report](https://github.com/mayankkejriwal/small-ramsey-lean/tree/8b95565298eb8dc503310ae7ba4ee92bc1373f85)
 
+This project's own declaration `Tuned.final_bound` gives $C_R<2.9818636603802120$. It was compiled from source with Lean 4.35.0 on the project's server, and the complete link reports the standard axioms and eight native checks. Its sources are not yet public, so it has no pin above. See [this project's results](../ours/README.md).
+
 ## How the proofs are related
 
 - Lu and Wang study descent with a retained set. Their method-specific lower certificate concerns the proof system.

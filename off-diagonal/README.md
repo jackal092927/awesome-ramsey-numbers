@@ -25,10 +25,14 @@ Date | Claim | Authors and source | Evidence | Scope
 2025-05-19 | $R(3,t)\ge(1/3+o(1))\,t^2/\log t$ | [Campos, Jenssen, Michelen & Sahasrabudhe](https://arxiv.org/abs/2505.13371v1) | Preprint | Improves the quarter constant.
 2026-02-19 | $R(3,t)\ge(1/2+o(1))\,t^2/\log t$ | [Hefty, Horn, King & Pfender](https://arxiv.org/abs/2510.19718v3) | Preprint | Two-stage random construction. Version 1 appeared in 2025.
 2026-06-16 | $R(s,t)=\Omega_s(t^{s-1}/(\log t)^{2s-4})$ | [Bradač](https://arxiv.org/abs/2605.28793v3) | Preprint | Fixed s at least 3. This is the stronger v3 statement.
-2026-12-16 | $R(4,t)=\Omega(t^3/(\log t)^2)$ | [K. Chen](https://arxiv.org/abs/2612.25670v1) | Preprint | The claimed lower bound would match the order of the 1980 upper bound. Review pending.
+2026-10-11 | $R(4,t)=t^3/(\log t)^{2+o(1)}$ | [K. Chen](https://arxiv.org/abs/2610.15293v1) | Preprint | Combines recent lower bounds for fixed $s\ge5$ with a proof of the Ajtai–Erdős–Komlós–Szemerédi conjecture. The author circulates it informally.
+2026-10-13 | $R(4,t)\ge t^3/(\log t)^{2+o(1)}$ | [Lin & Zhang](https://arxiv.org/abs/2610.17891v1) | Preprint | Improves the bound of Mattheus and Verstraëte by a factor $(\log t)^{2-o(1)}$.
+2026-12-15 | $R(4,t)=\Omega(t^3/(\log t)^2)$ | [Shangguan](https://arxiv.org/abs/2612.25127v1) | Preprint | Counts independent sets in a random $K_4$-free graph on the dual split Cayley hexagon. Matches the 1980 upper bound up to a constant factor.
+2026-12-16 | $R(4,t)=\Omega(t^3/(\log t)^2)$ | [K. Chen](https://arxiv.org/abs/2612.25670v1) | Preprint | Independent of Shangguan and posted about five hours later. The lower bound matches the 1980 upper bound up to a constant factor.
 
 ## Fixed ratios
 
 Date | Claim | Authors and source | Evidence | Scope
 --- | --- | --- | --- | ---
 2026-07-02 | $R(\ell,\lceil C\ell\rceil),\quad C>1\text{ fixed}$ | [Lin & Niu](https://arxiv.org/abs/2605.25843v2) | Preprint | Improves the Gaussian lower-bound exponent for each fixed ratio above one. The diagonal falls outside this hypothesis.
+2026-08-30 | $\liminf_{\ell\to\infty}\tfrac1\ell\log R(\ell,\lfloor C\ell\rfloor)\ge\cdots+\widehat H_*(C),\ \widehat H_*(C)=\tfrac{1+o(1)}{64\log C}$ | [Xin](https://github.com/jackal092927/ramsey-bounds-reproducible) | Project · Conditional · This project | Adds a residual term to the Gaussian exponent of Lin and Niu for each sufficiently large fixed C. Conditional on four source items. The threshold in C is not effective.

@@ -41,6 +41,22 @@ def valid_path(value):
     return bool(re.fullmatch(r"[a-zA-Z0-9_./-]+", value)) and not value.startswith("/") and ".." not in value
 
 
+def proofs_by_id(proofs):
+    return {p["id"] for p in proofs}
+
+
+def evidence(r):
+    """Labels for a result's status that are not covered by pinned Lean or graph checks."""
+    out = []
+    if r.get("status") == "conditional":
+        out.append("Conditional")
+    if "lean" in r:
+        out.append("Lean, release pending")
+    if r.get("ours"):
+        out.append("This project")
+    return out
+
+
 def load():
     def read(name):
         return json.loads((ROOT/name).read_text(encoding="utf-8"))
@@ -63,6 +79,11 @@ def validate(records, proofs, checks):
         for url in [r["url"]] + ([r["also"]] if "also" in r else []):
             u = urlparse(url)
             check(u.scheme == "https" and u.hostname and not any(c.isspace() for c in url), key)
+        check(r.get("ours", True) is True and r.get("status", "conditional") == "conditional", f"{key}: invalid flag")
+        if "lean" in r:
+            q = r["lean"]
+            check(key not in proofs_by_id(proofs) and r.get("ours") and q["trust"] in TRUST and q["declaration"]
+                  and q["status"] == "release pending", f"{key}: unpublished Lean proof")
         if r["section"] == "finite":
             a, b = r["parameters"]
             val = r["value"]
@@ -128,6 +149,7 @@ def pages(rows, lean, runs):
                     ev += f' · [Lean]({link(lean[r["id"]])})'
                 if r.get("graph") in runs:
                     ev += " · [Replayed](../certificates/README.md)"
+                ev = " · ".join([ev] + evidence(r))
                 source = f'[{r["authors"]}]({r["url"]})'
                 if "also" in r:
                     source += f' · [more]({r["also"]})'
@@ -141,7 +163,8 @@ def pages(rows, lean, runs):
     for key, p in lean.items():
         review = f'[{p["review"]}]({link(p,"audit")})' if "audit" in p else f'[{p["review"]}](https://github.com/{p["repository"]}/tree/{p["commit"]})'
         lines.append(f'${rows[key]["claim"]}$ | [`{p["declaration"]}`]({link(p)}) | {TRUST[p["trust"]]} | {review}')
-    lines += ["", "## How the proofs are related", "",
+    lines += ["", "This project's own declaration `Tuned.final_bound` gives $C_R<2.9818636603802120$. It was compiled from source with Lean 4.35.0 on the project's server, and the complete link reports the standard axioms and eight native checks. Its sources are not yet public, so it has no pin above. See [this project's results](../ours/README.md).",
+              "", "## How the proofs are related", "",
               "- Lu and Wang study descent with a retained set. Their method-specific lower certificate concerns the proof system.",
               "- Tanaka’s simultaneous neighbourhoods feed into Grenfell’s row bound. Grenfell’s pooled-prices proof instead imports Swarm Math. These have different upstream dependencies.", "",
               "[Machine-readable pins](../data/lean.json) · [Rebuild tasks](../research-agenda/README.md)", ""]

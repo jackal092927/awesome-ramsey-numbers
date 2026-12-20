@@ -1,0 +1,43 @@
+name: Report a bound
+description: A new or missing Ramsey bound, or a correction to one that is listed.
+title: "Bound: "
+body:
+  - type: markdown
+    attributes:
+      value: Every entry needs a public source. A Lean proof or a replayable graph helps, but is not required.
+  - type: input
+    id: claim
+    attributes:
+      label: Claim
+      description: The inequality as the source states it, in LaTeX if you like.
+      placeholder: R(k,k) \le 2.98^k for sufficiently large k
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: Link to the paper, preprint version, project or graph.
+    validations:
+      required: true
+  - type: input
+    id: first
+    attributes:
+      label: First public appearance
+      description: The date the bound first appeared, and where, if earlier than the version you linked.
+  - type: dropdown
+    id: evidence
+    attributes:
+      label: Evidence
+      options:
+        - Paper or preprint only
+        - Lean proof at a pinned commit
+        - Explicit graph that can be replayed
+        - Other computer check
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Conditions, disputed steps, dependence on other results, or what should be corrected.

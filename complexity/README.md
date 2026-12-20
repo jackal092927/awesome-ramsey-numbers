@@ -10,7 +10,7 @@ Search takes an input graph. Graph certification fixes a graph and a proof syste
 
 Date | Claim | Authors and source | Evidence | Scope
 --- | --- | --- | --- | ---
-2026-09-05 | $O(2^K K\log(K/\eta))$ | [Xin](https://arxiv.org/abs/2609.05812) | Preprint | Quantum edge queries to find and verify a homogeneous K-set when $N\ge 4^{K-1}$, with failure probability at most $\eta$.
+2026-09-05 | $O(2^K K\log(K/\eta))$ | [Xin](https://arxiv.org/abs/2609.05812) | Preprint · This project | Quantum edge queries to find and verify a homogeneous K-set when $N\ge 4^{K-1}$, with failure probability at most $\eta$.
 
 ## Proof complexity
 
