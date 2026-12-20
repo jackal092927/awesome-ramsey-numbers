@@ -158,6 +158,38 @@
     "note": "Version 3 builds on Swarm Math. The final declaration uses eight compiler-backed evaluations. No effective starting k is given."
   },
   {
+    "id": "xin-retained",
+    "section": "diagonal",
+    "kind": "upper",
+    "date": "2026-08-30",
+    "authors": "Xin",
+    "title": "A Computer-Assisted Retained-Spine Bound for Diagonal Ramsey Numbers",
+    "url": "https://github.com/jackal092927/ramsey-bounds-reproducible",
+    "publication": "project",
+    "claim": "R(k,k)\\le 3.780685290^{k+o(k)}",
+    "note": "Conditional on three interfaces from Yang and Mao, arXiv 2608.01962v1. Interval arithmetic certifies the base. No starting k is given.",
+    "ours": true,
+    "status": "conditional"
+  },
+  {
+    "id": "xin-2981864",
+    "section": "diagonal",
+    "kind": "upper",
+    "date": "2026-12-20",
+    "authors": "Xin",
+    "title": "A retuned pooled-price certificate for the diagonal Ramsey descent",
+    "url": "https://github.com/jackal092927/awesome-ramsey-numbers/blob/main/ours/README.md",
+    "publication": "project",
+    "claim": "C_R\\le\\exp(1.092548494432196)<2.9818636603802120",
+    "note": "Refines the grid and the early offers of Grenfell's third revision and keeps its price table. The complete Lean link uses the standard axioms and eight native checks. No starting k is given.",
+    "ours": true,
+    "lean": {
+      "declaration": "Tuned.final_bound",
+      "trust": "native (8)",
+      "status": "release pending"
+    }
+  },
+  {
     "id": "erdos",
     "section": "diagonal",
     "kind": "lower",
@@ -181,6 +213,19 @@
     "claim": "R(k,k)\\ge(\\sqrt{2}/e+o(1))\\,k2^{k/2}",
     "note": "The local lemma doubles the leading factor. Both lower bounds have exponential base $\\sqrt{2}$.",
     "also": "https://www.cs.umd.edu/~gasarch/COURSES/752/S25/slides/spencerLBR.pdf"
+  },
+  {
+    "id": "gu-lower",
+    "section": "diagonal",
+    "kind": "lower",
+    "date": "2026-12-15",
+    "authors": "Gu",
+    "title": "Upper and lower bounds for diagonal Ramsey numbers",
+    "url": "https://aixiv.online/abs/2612.04790",
+    "publication": "preprint",
+    "claim": "R(k,k)>\\tfrac{\\sqrt2}{e}2^{k/2}\\big(k+\\tfrac12\\log k+\\tfrac12\\log(2\\pi)-3-\\varepsilon\\big)",
+    "note": "Sharpens the lower-order terms of Spencer's bound by refining the hypergraph two-colouring criterion. The base stays $\\sqrt2$. The authors' claim has not been independently checked.",
+    "also": "https://zenodo.org/records/25225278"
   },
   {
     "id": "aks",
@@ -294,6 +339,42 @@
     "note": "Two-stage random construction. Version 1 appeared in 2025."
   },
   {
+    "id": "chen-log",
+    "section": "off-diagonal",
+    "kind": "lower",
+    "date": "2026-10-11",
+    "authors": "K. Chen",
+    "title": "A note on the logarithmic exponent of Ramsey number r(4,t)",
+    "url": "https://arxiv.org/abs/2610.15293v1",
+    "publication": "preprint",
+    "claim": "R(4,t)=t^3/(\\log t)^{2+o(1)}",
+    "note": "Combines recent lower bounds for fixed $s\\ge5$ with a proof of the Ajtai–Erdős–Komlós–Szemerédi conjecture. The author circulates it informally."
+  },
+  {
+    "id": "lin-zhang",
+    "section": "off-diagonal",
+    "kind": "lower",
+    "date": "2026-10-13",
+    "authors": "Lin & Zhang",
+    "title": "The logarithmic exponent of the Ramsey number r(4,t)",
+    "url": "https://arxiv.org/abs/2610.17891v1",
+    "publication": "preprint",
+    "claim": "R(4,t)\\ge t^3/(\\log t)^{2+o(1)}",
+    "note": "Improves the bound of Mattheus and Verstraëte by a factor $(\\log t)^{2-o(1)}$."
+  },
+  {
+    "id": "shangguan",
+    "section": "off-diagonal",
+    "kind": "lower",
+    "date": "2026-12-15",
+    "authors": "Shangguan",
+    "title": "A tight lower bound for the Ramsey number r(4,t)",
+    "url": "https://arxiv.org/abs/2612.25127v1",
+    "publication": "preprint",
+    "claim": "R(4,t)=\\Omega(t^3/(\\log t)^2)",
+    "note": "Counts independent sets in a random $K_4$-free graph on the dual split Cayley hexagon. Matches the 1980 upper bound up to a constant factor."
+  },
+  {
     "id": "bradac",
     "section": "off-diagonal",
     "kind": "lower",
@@ -315,7 +396,7 @@
     "url": "https://arxiv.org/abs/2612.25670v1",
     "publication": "preprint",
     "claim": "R(4,t)=\\Omega(t^3/(\\log t)^2)",
-    "note": "The claimed lower bound would match the order of the 1980 upper bound. Review pending."
+    "note": "Independent of Shangguan and posted about five hours later. The lower bound matches the 1980 upper bound up to a constant factor."
   },
   {
     "id": "lin-niu",
@@ -328,6 +409,20 @@
     "publication": "preprint",
     "claim": "R(\\ell,\\lceil C\\ell\\rceil),\\quad C>1\\text{ fixed}",
     "note": "Improves the Gaussian lower-bound exponent for each fixed ratio above one. The diagonal falls outside this hypothesis."
+  },
+  {
+    "id": "xin-residual",
+    "section": "off-diagonal",
+    "kind": "ratio",
+    "date": "2026-08-30",
+    "authors": "Xin",
+    "title": "Controlled Residuals in Gaussian Ramsey Constructions",
+    "url": "https://github.com/jackal092927/ramsey-bounds-reproducible",
+    "publication": "project",
+    "claim": "\\liminf_{\\ell\\to\\infty}\\tfrac1\\ell\\log R(\\ell,\\lfloor C\\ell\\rfloor)\\ge\\cdots+\\widehat H_*(C),\\ \\widehat H_*(C)=\\tfrac{1+o(1)}{64\\log C}",
+    "note": "Adds a residual term to the Gaussian exponent of Lin and Niu for each sufficiently large fixed C. Conditional on four source items. The threshold in C is not effective.",
+    "ours": true,
+    "status": "conditional"
   },
   {
     "id": "exoo",
@@ -637,6 +732,7 @@
     "url": "https://arxiv.org/abs/2609.05812",
     "publication": "preprint",
     "claim": "O(2^K K\\log(K/\\eta))",
-    "note": "Quantum edge queries to find and verify a homogeneous K-set when $N\\ge 4^{K-1}$, with failure probability at most $\\eta$."
+    "note": "Quantum edge queries to find and verify a homogeneous K-set when $N\\ge 4^{K-1}$, with failure probability at most $\\eta$.",
+    "ours": true
   }
 ]

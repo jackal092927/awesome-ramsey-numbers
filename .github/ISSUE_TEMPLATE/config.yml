@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: How evidence is labelled
+    url: https://github.com/jackal092927/awesome-ramsey-numbers/blob/main/CONTRIBUTING.md
+    about: Read this before submitting a bound.

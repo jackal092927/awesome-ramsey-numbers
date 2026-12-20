@@ -4,3 +4,4 @@ __pycache__/
 .cache/
 *.g6
 dist/
+_site/

@@ -4,7 +4,8 @@ const $ = s => document.querySelector(s);
 const NS = "http://www.w3.org/2000/svg";
 const series = id => D.series.find(s => s.id === id).points;
 const up = series("diagonal-upper"), lo = series("diagonal-lower");
-const recs = up.filter(p => p.record);
+const recs = up.filter(p => p.record), lrecs = lo.filter(p => p.record);
+const RED = "#ff5a4e", BLUE = "#4c8dff", OURS = "#ffc857";
 const st = D.stats;
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -23,6 +24,8 @@ const tex = (src, display) => {
   if (window.katex) try { return katex.renderToString(src, {throwOnError: false, displayMode: !!display}); } catch (e) { /* fall through */ }
   return esc(src);
 };
+// Prose with inline $...$ math.
+const rich = t => String(t).split("$").map((part, i) => i % 2 ? tex(part) : esc(part)).join("");
 
 // ---------------------------------------------------------------- hero
 const linkFix = () => {
@@ -36,11 +39,12 @@ $("#updated").textContent = `Data updated ${fmtDay(D.updated)}. Dates on this pa
 const whoText = `${now.short}, ${fmtDay(now.first)}`;
 $("#count").textContent = up4(now.value);
 $("#who").textContent = whoText;
+$("#low").textContent = `Lower bound √2 ≈ ${st.lower.toFixed(4)}, unchanged since ${lrecs[0].first.slice(0, 4)}`;
 const figs = [
   [`−${(st.drop * 100).toFixed(1)}%`, `fall in C since Erdős and Szekeres in 1935`],
   [`${st.this_year}`, `new upper bounds in ${st.year}, ${st.records_since_2023} records since 2023`],
   [`${Math.floor(st.gap_closed * 100)}%`, `of the distance from 4 down to the lower bound √2 now closed`],
-  [`${st.lean} of ${st.results}`, `upper bounds with a published Lean proof`],
+  [`${st.lean} of ${st.results}`, `upper bounds with a Lean proof`],
 ];
 $("#figs").innerHTML = figs.map(([b, s]) => `<div class="fig"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join("");
 
@@ -56,8 +60,8 @@ const eraFrac = t => {
 };
 const LIN_A = ms("1932-01-01"), LIN_B = ms(D.eras[D.eras.length - 1].end);
 const linFrac = t => (t - LIN_A) / (LIN_B - LIN_A);
-const view = {eras: true, gap: false};
-const target = () => ({f: view.eras ? eraFrac : linFrac, y0: view.gap ? 1.2 : svg.clientWidth < 600 ? 2.72 : 2.86, y1: 4.1});
+const view = {eras: true, gap: true};
+const target = () => ({f: view.eras ? eraFrac : linFrac, y0: view.gap ? 0.9 : svg.clientWidth < 600 ? 2.72 : 2.86, y1: 4.1});
 let from = target(), to = from, k = 1, progress = reduce ? 1 : 0;
 
 const frame = () => {
@@ -81,7 +85,7 @@ const draw = () => {
   const o = [];
   o.push(`<defs><clipPath id="cp"><rect x="${m.l - 12}" y="${m.t - 30}" width="${w - m.l - m.r + 24}" height="${ph + 30}"/></clipPath>
 <linearGradient id="fall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5a4e" stop-opacity=".26"/><stop offset="1" stop-color="#ff5a4e" stop-opacity="0"/></linearGradient>
-<linearGradient id="gapg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5a4e" stop-opacity=".16"/><stop offset="1" stop-color="#4c8dff" stop-opacity=".22"/></linearGradient></defs>`);
+<linearGradient id="gapg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5a4e" stop-opacity=".2"/><stop offset="1" stop-color="#4c8dff" stop-opacity=".2"/></linearGradient></defs>`);
   // Era bands, only meaningful in the zoomed view.
   if (view.eras) {
     let acc = 0;
@@ -134,17 +138,25 @@ const draw = () => {
     break;
   }
   const dc = "M" + cut.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(" L");
-  const lowY = Y(lo[0].value);
+  const lp = [];
+  lrecs.forEach((p, i) => { const x = X(p.first), y = Y(p.value); if (i) lp.push([x, lp[lp.length - 1][1]]); lp.push([x, y]); });
+  lp.push([right, lp[lp.length - 1][1]]);
+  const lowAt = x => { let y = lp[0][1]; for (const [px, py] of lp) if (px <= x + 1e-6) y = py; return y; };
+  const lowY = lp[lp.length - 1][1];
   o.push(`<g clip-path="url(#cp)">`);
   if (view.gap) {
-    const x47 = X(lo[0].first);
-    const band = pts.filter(([x]) => x >= x47);
-    const top = [[x47, Y(4)], ...band];
-    o.push(`<path d="M${top.map(([x, y]) => `${x},${y}`).join(" L")} L${right},${lowY} L${x47},${lowY} Z" fill="url(#gapg)"/>`);
-    o.push(`<line x1="${x47}" y1="${lowY}" x2="${right}" y2="${lowY}" stroke="#4c8dff" stroke-width="2.5"/>`);
-    o.push(`<text x="${x47 + 8}" y="${lowY - 10}" class="n" font-size="13">Lower bound √2 ≈ 1.414 · Erdős 1947</text>`);
-    const xm = X("2026-12-10"), ym = (Y(now.value) + lowY) / 2;
-    o.push(`<text x="${Math.min(xm, right - 8)}" y="${ym}" text-anchor="end" class="n" font-size="${narrow ? 12 : 14}">C lies somewhere in here</text>`);
+    const x47 = lp[0][0];
+    const levelAt = x => { let y = pts[0][1]; for (const [px, py] of pts) if (px <= x + 1e-6) y = py; return y; };
+    const top = [[x47, levelAt(x47)], ...pts.filter(([x]) => x > x47)];
+    const base = lp.filter(([x]) => x > x47).reverse();
+    o.push(`<path d="M${[...top, ...base, lp[0]].map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(" L")} Z" fill="url(#gapg)"/>`);
+    const x35 = X(up[0].first), y1 = Y(1);
+    o.push(`<path d="M${x35},${y1} L${x47},${y1}" stroke="${BLUE}" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/>`);
+    o.push(`<path d="M${x47},${y1} L${lp.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(" L")}" fill="none" stroke="${BLUE}" stroke-width="2.5" stroke-linejoin="round"/>`);
+    if (x47 - x35 > 60) o.push(`<text x="${x35 + 4}" y="${y1 - 8}" class="t" font-size="12">before 1947: C ≥ 1</text>`);
+    o.push(`<text x="${x47 + 10}" y="${lowY - 10}" class="b" font-size="${narrow ? 12 : 13}">Lower bound √2 ≈ 1.4142 · ${esc(lrecs[0].authors)} ${lrecs[0].first.slice(0, 4)}</text>`);
+    const xm = X("2026-12-12"), ym = (Y(now.value) + lowY) / 2;
+    o.push(`<text x="${Math.min(xm, right - 8)}" y="${ym}" text-anchor="end" class="n" font-size="${narrow ? 12 : 15}">C lies somewhere in here</text>`);
   }
   if (progress >= 1 && !view.gap) o.push(`<path d="${d} L${right},${bottom} L${pts[0][0]},${bottom} Z" fill="url(#fall)"/>`);
   for (const [sw, op] of [[12, .08], [6, .18], [2.5, 1]])
@@ -152,10 +164,12 @@ const draw = () => {
   o.push(`</g>`);
   // Markers and labels
   const shown = p => progress >= 1 || X(p.first) <= head[0] + 0.5;
-  const marker = (p, x, y, filled) => {
-    const fill = filled ? "#ff5a4e" : "#151820", stroke = filled ? "#151820" : "#9aa1ab", sw = filled ? 2.5 : 1.6;
-    if (p.lean) { const r = filled ? 7.5 : 6; return `<path d="M${x},${y - r}L${x + r},${y}L${x},${y + r}L${x - r},${y}Z" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`; }
-    return `<circle cx="${x}" cy="${y}" r="${filled ? 6 : 4.5}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
+  const marker = (p, x, y, filled, color = RED) => {
+    const fill = filled ? color : "#151820", stroke = filled ? "#151820" : color === RED ? "#9aa1ab" : color, sw = filled ? 2.5 : 1.6;
+    const dash = p.conditional ? ` stroke-dasharray="2.5 2"` : "";
+    const ring = p.ours ? `<circle cx="${x}" cy="${y}" r="${filled ? 12.5 : 11}" fill="none" stroke="${OURS}" stroke-width="2"/>` : "";
+    if (p.lean) { const r = filled ? 7.5 : 6; return `<path d="M${x},${y - r}L${x + r},${y}L${x},${y + r}L${x - r},${y}Z" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"${dash}/>` + ring; }
+    return `<circle cx="${x}" cy="${y}" r="${filled ? 6 : 4.5}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"${dash}/>` + ring;
   };
   const hits = [];
   for (const p of up.filter(p => !p.record)) {
@@ -164,27 +178,44 @@ const draw = () => {
     o.push(marker(p, x, y, false));
     hits.push({p, x, y});
   }
-  if (view.gap) for (const p of lo) { const x = X(p.first); o.push(`<circle cx="${x}" cy="${lowY}" r="5" fill="#4c8dff" stroke="#151820" stroke-width="2.5"/>`); hits.push({p, x, y: lowY, lower: true}); }
-  const boxes = [];
-  const fits = b => b.x1 <= w - 4 && boxes.every(c => b.x1 < c.x0 || b.x0 > c.x1 || b.y1 < c.y0 || b.y0 > c.y1);
+  if (view.gap) for (const p of lo) { const x = X(p.first), y = lowAt(x); o.push(marker(p, x, y, p.record, BLUE)); hits.push({p, x, y, lower: true}); }
+  // Labels try four spots around a mark and keep the first that collides with nothing.
+  const box = (p, x, y) => { const r = p.ours ? 13 : 7; return {x0: x - r, x1: x + r, y0: y - r, y1: y + r}; };
+  const boxes = hits.map(({p, x, y}) => box(p, x, y));
+  for (const p of recs) if (shown(p)) boxes.push(box(p, X(p.first), Y(p.value)));
+  const free = b => b.x0 >= 2 && b.x1 <= w - 4 && b.y0 >= m.t - 26 && b.y1 <= bottom - 2 && boxes.every(c => b.x1 < c.x0 || b.x0 > c.x1 || b.y1 < c.y0 || b.y0 > c.y1);
+  const inside = b => b.x0 >= 2 && b.x1 <= w - 4 && b.y0 >= m.t - 26 && b.y1 <= bottom - 2;
+  // gap clears the mark (and its project ring); force keeps the first spot inside the chart when every spot collides.
+  const place = (x, y, lines, spots, force, gap = 10) => {
+    const bw = Math.max(...lines.map(([t, s, , k]) => t.length * s * k)), bh = lines.reduce((a, [, s]) => a + s, 0) + 5 * (lines.length - 1);
+    const at = spot => { const right = spot[1] === "r", top = spot[0] === "b" ? y + gap : y - gap - bh;
+      return {right, top, b: right ? {x0: x + 9, x1: x + 10 + bw, y0: top, y1: top + bh + 2} : {x0: x - 10 - bw, x1: x - 9, y0: top, y1: top + bh + 2}}; };
+    const pick = spots.find(sp => free(at(sp).b)) || (force ? spots.find(sp => inside(at(sp).b)) || spots[0] : null);
+    for (const spot of pick ? [pick] : []) {
+      const {right, top, b} = at(spot);
+      boxes.push(b);
+      let base = top;
+      return lines.map(([t, s, cls]) => { base += s; const out = `<text x="${right ? x + 10 : x - 10}" y="${base}" text-anchor="${right ? "start" : "end"}" class="${cls}" font-size="${s}">${esc(t)}</text>`; base += 5; return out; }).join("");
+    }
+    return "";
+  };
+  let plateau = "";
+  if (progress >= 1 && recs.length > 1) {
+    const xa = X(recs[0].first), xb = X(recs[1].first), tx = (xa + xb) / 2 + 8, ty = Y(4) + 24, t = `${st.years_flat} years at 4ᵏ`;
+    if (xb - xa > 120) { plateau = `<text x="${tx}" y="${ty}" text-anchor="middle" class="n" font-size="${narrow ? 12 : 14}">${t}</text>`; boxes.push({x0: tx - t.length * 4.2, x1: tx + t.length * 4.2, y0: ty - 16, y1: ty + 4}); }
+  }
   // Place the newest record's label first so it always wins.
-  const order = [...recs].reverse();
   const labels = [];
-  for (const p of order) {
+  for (const p of [...recs].reverse()) {
     if (!shown(p)) continue;
     const x = X(p.first), y = Y(p.value), last = p === now;
     const vs = last ? (narrow ? 20 : 26) : (narrow ? 13 : 16), ns = narrow ? 11 : 12.5;
-    const val = up4(p.value), name = last ? `${p.short}, ${fmtDay(p.first).replace(/ \d{4}$/, "")}` : p.short;
-    const wv = val.length * vs * .58, wn = narrow && !last ? 0 : name.length * ns * .56;
-    const bw = Math.max(wv, wn);
-    // In linear time the steps are nearly vertical, so labels sit left of the line.
-    // Elsewhere a label moves left only when it would run off the right edge.
-    const flip = (!view.eras && x - 10 - bw > 4) || x + 10 + bw > w - 4, tx = flip ? x - 10 : x + 10, anchor = flip ? "end" : "start";
-    const b = {x0: anchor === "end" ? tx - bw : tx - 6, x1: anchor === "end" ? tx : tx + bw, y0: y + 4, y1: y + vs + (wn ? ns + 10 : 8)};
-    if (!last && !fits(b)) continue;
-    boxes.push(b);
-    labels.push(`<text x="${tx}" y="${y + vs + 6}" text-anchor="${anchor}" class="v" font-size="${vs}">${val}</text>` +
-      (wn ? `<text x="${tx}" y="${y + vs + ns + 10}" text-anchor="${anchor}" class="n" font-size="${ns}">${esc(name)}</text>` : ""));
+    const name = last ? `${p.short}, ${fmtDay(p.first).replace(/ \d{4}$/, "")}` : p.short;
+    const lines = [[up4(p.value), vs, "v", .6]];
+    if (last || !narrow) lines.push([name, ns, p.ours ? "o" : "n", .56]);
+    // In linear time the steps are nearly vertical, so labels prefer the left of the line.
+    const spots = last ? ["bl", "br", "tl", "tr"] : view.eras ? ["br", "tr", "bl", "tl"] : ["bl", "tl", "br", "tr"];
+    labels.push(place(x, y, lines, spots, last, p.ours ? 15 : 10));
   }
   for (const p of recs) {
     if (!shown(p)) continue;
@@ -192,11 +223,7 @@ const draw = () => {
     o.push(marker(p, x, y, true));
     hits.push({p, x, y});
   }
-  o.push(...labels);
-  if (progress >= 1 && recs.length > 1) {
-    const xa = X(recs[0].first), xb = X(recs[1].first);
-    if (xb - xa > 120) o.push(`<text x="${(xa + xb) / 2 + 8}" y="${Y(4) - 12}" text-anchor="middle" class="n" font-size="${narrow ? 12 : 14}">${st.years_flat} years at 4ᵏ</text>`);
-  }
+  o.push(...labels, plateau);
   o.push(`<line id="cross" x1="0" x2="0" y1="${m.t - 30}" y2="${bottom}" stroke="#eef0f3" stroke-opacity=".25" visibility="hidden"/>`);
   o.push(`<circle id="ring" r="12" fill="none" stroke="#eef0f3" stroke-width="1.5" visibility="hidden"/>`);
   svg.innerHTML = `<title id="chart-t">Step chart of the best known upper bound on C since 1935</title>` + o.join("");
@@ -251,13 +278,14 @@ $("#v-gap").addEventListener("click", () => setView(view.eras, !view.gap));
 // Tooltip
 let pinned = false;
 const tipHTML = (p, lower) => {
-  const tags = [p.record ? `<span class="tag rec">${lower ? "Lower bound" : "Record"}</span>` : `<span class="tag">${lower ? "Same base" : "Not a record when it appeared"}</span>`, `<span class="tag">${esc(p.publication)}</span>`];
-  if (p.lean) tags.push(`<span class="tag lean">Lean · ${esc(p.lean.trust)}</span>`);
+  const tags = [p.record ? `<span class="tag rec">${lower ? "Lower bound" : "Record"}</span>` : `<span class="tag">${lower ? "Same base" : p.conditional ? "Conditional" : "Not a record when it appeared"}</span>`, `<span class="tag">${esc(p.publication)}</span>`];
+  if (p.lean) tags.push(`<span class="tag lean">Lean · ${esc(p.lean.trust)}${p.lean.pending ? " · release pending" : ""}</span>`);
+  if (p.ours) tags.push(`<span class="tag ours">This project</span>`);
   const links = [`<a href="${esc(p.url)}" target="_blank" rel="noopener">Source</a>`];
-  if (p.lean) links.push(`<a href="${esc(p.lean.url)}" target="_blank" rel="noopener">Lean file</a>`);
+  if (p.lean && !p.lean.pending) links.push(`<a href="${esc(p.lean.url)}" target="_blank" rel="noopener">Lean file</a>`);
   return `<span class="d">${esc(fmtDay(p.first))}</span><span class="val">C ${lower ? "≥" : "≤"} ${esc(p.text)}</span>
 <span class="t2">${esc(p.authors)}</span><span class="d">${esc(p.title)}</span>
-<div class="tags">${tags.join("")}</div>${p.dating ? `<span class="more">${esc(p.dating)}</span>` : ""}<span class="more">${esc(p.note)}</span>${links.join("")}`;
+<div class="tags">${tags.join("")}</div>${p.gain ? `<span class="more">${esc(p.gain)}.</span>` : ""}${p.dating ? `<span class="more">${esc(p.dating)}</span>` : ""}<span class="more">${rich(p.note)}</span>${links.join("")}`;
 };
 const showTip = (hit, pin) => {
   pinned = pin;
@@ -299,36 +327,52 @@ ro.observe(svg);
 const span = 4 - st.lower;
 $("#ladder").innerHTML = up.map(p => {
   const pct = ((p.value - st.lower) / span * 100).toFixed(1);
-  const tags = [p.record ? `<span class="tag rec">Record</span>` : `<span class="tag">Not a record</span>`, `<span class="tag">${esc(p.publication)}</span>`];
-  if (p.lean) tags.push(`<a class="tag lean" href="${esc(p.lean.url)}" target="_blank" rel="noopener">Lean · ${esc(p.lean.trust)}</a>`);
+  const tags = [p.record ? `<span class="tag rec">Record</span>` : `<span class="tag">${p.conditional ? "Conditional" : "Not a record"}</span>`, `<span class="tag">${esc(p.publication)}</span>`];
+  if (p.lean) tags.push(`<a class="tag lean" href="${esc(p.lean.url)}" target="_blank" rel="noopener">Lean · ${esc(p.lean.trust)}${p.lean.pending ? " · release pending" : ""}</a>`);
+  if (p.ours) tags.push(`<span class="tag ours">This project</span>`);
   return `<li class="${p.record ? "" : "no"}"><time datetime="${esc(p.first)}">${esc(fmtDay(p.first))}</time>
 <div><span class="num">${tex("C\\le " + p.tex.replace(/^C_R\\le/, ""))}</span><div class="bar" role="img" aria-label="${pct}% of the way from √2 to 4"><i style="width:${pct}%"></i></div></div>
 <div><a class="who" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.authors)}</a><span class="ttl">${esc(p.title)}</span><div class="tags">${tags.join("")}</div></div></li>`;
 }).join("");
 
-// ---------------------------------------------------------------- off-diagonal
+// ---------------------------------------------------------------- where the bounds meet
 {
-  const lows = series("r3t-lower"), hi = series("r3t-upper")[0];
-  const pos = v => (v * 100).toFixed(2) + "%";
-  const best = lows.filter(p => p.record).pop();
-  const steps = lows.filter(p => p.record);
-  const labs = steps.map((p, i) => `<span class="pt ${p === best ? "lo" : "old"}" style="left:${pos(p.value)}"></span>
-<span class="lab" style="left:${pos(p.value)};top:${i % 2 ? 4 : 66}px"><b>${esc(p.text)}</b></span>`).join("");
-  const twin = lows.find(p => !p.record && p.value === steps[0].value);
-  const rows = [...steps.map(p => [p, "Lower"]), [hi, "Upper"]].map(([p, kind]) =>
-    `<div class="row"><span class="k">${tex(`c${kind === "Lower" ? "\\ge" : "\\le"}${p.text.replace(/^(\d+)\/(\d+)$/, "\\tfrac{$1}{$2}")}`)}</span><span class="tag${p === best || p === hi ? " lean" : ""}">${kind}</span>
-<span class="s"><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.authors)}</a>, ${esc(fmtDay(p.first))}${p === steps[0] && twin ? `, and independently <a href="${esc(twin.url)}" target="_blank" rel="noopener">${esc(twin.authors)}</a>` : ""}.</span></div>`).join("");
-  $("#r3t").innerHTML = `<div class="axis3" role="img" aria-label="Lower constant ${esc(best.text)} and upper constant ${esc(hi.text)} on a scale from 0 to 1">
-<span class="zone" style="left:${pos(best.value)};right:${(100 - hi.value * 100).toFixed(2)}%"></span><span class="track"></span>
-${labs}<span class="pt hi" style="left:${pos(hi.value)}"></span><span class="lab" style="left:${pos(hi.value)};top:4px"><b>${esc(hi.text)}</b></span>
-<span class="tk" style="left:0">0</span></div><p class="sub">The shaded zone is where the true constant lies.</p><div class="rows">${rows}</div>`;
-  const r4 = [...series("r4t-upper"), ...series("r4t-lower")];
-  $("#r4t").innerHTML = r4.map(p => {
-    const isUp = p.id === "aks", pending = /pending/i.test(p.dating);
-    return `<div class="row"><span class="k">${tex((isUp ? "R(4,t)=O" : "R(4,t)=\\Omega") + `\\!\\left(t^3/(\\log t)^{${p.value}}\\right)`)}</span>
-<span class="tag${pending ? "" : " lean"}">${isUp ? "Upper" : "Lower"}${pending ? " · claimed" : ""}</span>
-<span class="s"><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.authors)}</a>, ${esc(fmtDay(p.first))}. ${esc(p.note)}</span></div>`;
-  }).join("");
+  const date = p => esc(fmtDay(p.first));
+  const src = p => `<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.authors)}</a>`;
+  const row = (p, label, cls, text) => `<div class="row"><span class="k">${tex(p.claim)}</span><span class="tag${cls ? " " + cls : ""}">${esc(label)}</span>
+<span class="s">${src(p)}, ${date(p)}. ${rich(text)}</span></div>`;
+  const detail = {
+    diagonal: () => `<p class="sub">Every improvement since 1947 changed only the factor in front of 2^(k/2).</p><div class="rows">` +
+      lo.map(p => row(p, p.record ? "Base √2" : "Same base", p.record ? "low" : "", p.gain + ".")).join("") + `</div>`,
+    r3t: () => `<p class="sub">Both sides have the form c·t²/log t. The lower constant has doubled since 2013.</p><div class="rows">` +
+      [...series("r3t-upper"), ...series("r3t-lower").filter(p => p.record)].map(p => {
+        const lower = p.id !== "shearer", twin = series("r3t-lower").find(q => !q.record && q.value === p.value);
+        return row(p, lower ? `Lower · ${p.text}` : `Upper · ${p.text}`, lower ? "low" : "up", twin ? `Found independently by ${twin.authors} a day later.` : p.note);
+      }).join("") + `</div>`,
+    r4t: () => `<p class="sub">Both sides have the form t³/(log t)ᵃ. The lower bound reached a = 2 in 2026.</p><div class="rows">` +
+      [...series("r4t-upper"), ...series("r4t-lower")].map(p => {
+        const lower = p.id !== "aks";
+        const label = !lower ? "Upper · a = 2" : p.record ? `Lower · a = ${p.text}` : "Same bound";
+        return row(p, label, !lower ? "up" : p.record ? "low" : "", p.note);
+      }).join("") + `</div>`,
+  };
+  $("#meet-cards").innerHTML = D.meet.map(m => `<article class="card meet">
+<h3>${esc(m.title)}</h3><p class="status${m.met ? " met" : ""}">${esc(m.status)}</p>
+<div class="panel">${m.svg}</div>${detail[m.id]()}</article>`).join("");
+}
+
+// ---------------------------------------------------------------- this project's results
+{
+  const label = r => r.lean ? `Lean · ${r.lean.status}` : r.conditional ? "Conditional" : r.publication;
+  const where = r => ({"diagonal upper": r.conditional ? "Conditional diagonal upper bound" : "New diagonal upper bound",
+    "off-diagonal ratio": r.conditional ? "Conditional fixed-ratio lower bound" : "Fixed-ratio lower bound",
+    "complexity search": "Quantum search algorithm"})[r.section + " " + r.kind] || r.section;
+  $("#ours-cards").innerHTML = D.ours.map((r, i) => `<article class="card our${i === 0 && r.lean ? " lead" : ""}">
+<p class="kick">${esc(where(r))} · ${esc(fmtDay(r.date))}</p>
+<div class="claim">${tex(r.claim, i === 0 && r.lean)}</div>
+<div class="tags"><span class="tag ${r.lean ? "lean" : ""}">${esc(label(r))}</span><span class="tag ours">This project</span></div>
+<p class="sub">${rich(r.note)}</p>
+<a class="more" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)} →</a></article>`).join("");
 }
 
 // ---------------------------------------------------------------- finite
