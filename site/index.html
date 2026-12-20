@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Awesome Ramsey Numbers</title>
+<meta name="claude:search" content="A dark, poster-like project site that charts the falling record for the diagonal Ramsey base C in R(k,k) ≤ C^k from 1935 to today. Visitors hover a step chart of every result, see which bounds have Lean proofs, compare off-diagonal constants and play with a red and blue colouring of K17. It resembles the progress charts kept for the matrix multiplication exponent.">
+<meta name="description" content="The best known C in R(k,k) ≤ C^k stood at 4 for 88 years. Since 2023 it has fallen to 2.9825. Every result, its source and its Lean proof.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="After 88 years at 4, the Ramsey base is falling">
+<meta property="og:description" content="The best known C in R(k,k) ≤ C^k has fallen from 4 to 2.9825. Every result, its source and its Lean proof.">
+<meta property="og:url" content="https://jackal092927.github.io/awesome-ramsey-numbers/">
+<meta property="og:image" content="https://jackal092927.github.io/awesome-ramsey-numbers/social-card.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Step chart of the best known diagonal Ramsey base, falling from 4 in 1935 to 2.9825 in December 2026.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="After 88 years at 4, the Ramsey base is falling">
+<meta name="twitter:description" content="R(k,k) ≤ C^k: the best C fell from 4 to 2.9825. Every result, its source and its Lean proof.">
+<meta name="twitter:image" content="https://jackal092927.github.io/awesome-ramsey-numbers/social-card.png">
+<meta name="theme-color" content="#0f1115">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f1115'/%3E%3Cg stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M16 4L27.4 12.3L23 25.7H9L4.6 12.3Z' fill='none' stroke='%23ff5a4e'/%3E%3Cpath d='M16 4L23 25.7L4.6 12.3H27.4L9 25.7Z' fill='none' stroke='%234c8dff'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav band">
+  <a class="mark" href="#top" aria-label="Awesome Ramsey Numbers, top of page">
+    <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><g stroke-width="2.4" stroke-linecap="round" fill="none"><path d="M16 4L27.4 12.3L23 25.7H9L4.6 12.3Z" stroke="#ff5a4e"/><path d="M16 4L23 25.7L4.6 12.3H27.4L9 25.7Z" stroke="#4c8dff"/></g></svg>
+    <span>Awesome Ramsey Numbers</span>
+  </a>
+  <nav class="links scroll" aria-label="Sections">
+    <a href="#record">Record</a>
+    <a href="#results">Results</a>
+    <a href="#off">Off-diagonal</a>
+    <a href="#small">Small numbers</a>
+    <a class="gh" id="gh" href="https://github.com/jackal092927/awesome-ramsey-numbers">GitHub</a>
+  </nav>
+</header>
+
+<main id="top">
+<section class="hero band">
+  <div class="hero-grid">
+    <div>
+      <p class="kicker" id="kicker">Diagonal Ramsey numbers</p>
+      <h1>After 88 years at 4, the Ramsey base is falling</h1>
+      <p class="lede" id="lede">Every red and blue colouring of a large enough complete graph contains a one-colour clique on k vertices. R(k,k) is how large is large enough. It grows like Cᵏ, and nobody knows C.</p>
+    </div>
+    <div class="readout" aria-live="polite">
+      <span class="label">Best known upper bound on C</span>
+      <span class="big" id="count">4</span>
+      <span class="who" id="who"></span>
+    </div>
+  </div>
+  <div class="figs" id="figs"></div>
+</section>
+
+<section class="plot band" id="record" aria-labelledby="record-h">
+  <div class="plot-head">
+    <h2 id="record-h">The record for C, result by result</h2>
+    <div class="controls" role="group" aria-label="Chart view">
+      <button type="button" id="v-eras" aria-pressed="true">Zoom into recent years</button>
+      <button type="button" id="v-linear" aria-pressed="false">Linear time</button>
+      <button type="button" id="v-gap" aria-pressed="false">Show the gap to √2</button>
+    </div>
+  </div>
+  <div class="chart-wrap" id="wrap">
+    <svg id="chart" role="img" aria-labelledby="chart-t"><title id="chart-t">Step chart of the best known upper bound on C since 1935</title></svg>
+    <div class="tip" id="tip" hidden></div>
+  </div>
+  <div class="legend">
+    <span><svg width="16" height="16" aria-hidden="true"><path d="M8 1.5L14.5 8L8 14.5L1.5 8Z" fill="#ff5a4e" stroke="#0f1115" stroke-width="2"/></svg>Lean proof published</span>
+    <span><svg width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="5.5" fill="#ff5a4e" stroke="#0f1115" stroke-width="2"/></svg>Paper or project</span>
+    <span><svg width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="4.5" fill="none" stroke="#9aa1ab" stroke-width="1.6"/></svg>Hollow: not a record when it appeared</span>
+    <span id="lg-low" hidden><svg width="22" height="16" aria-hidden="true"><path d="M1 8H21" stroke="#4c8dff" stroke-width="2.5"/></svg>Lower bound √2</span>
+  </div>
+  <p class="note" id="axis-note">In the zoomed view each era gets a fixed share of the width. Dates mark the first public appearance of each bound. Hover or tap a point for its source.</p>
+</section>
+
+<section class="band" id="results" aria-labelledby="results-h">
+  <h2 id="results-h">Every upper bound since 1935</h2>
+  <p class="sub">Each bar is the room a bound leaves above the lower bound √2. A shorter bar is a stronger bound.</p>
+  <ol class="ladder" id="ladder"></ol>
+</section>
+
+<section class="band" id="off" aria-labelledby="off-h">
+  <h2 id="off-h">Off the diagonal, the gaps are closing too</h2>
+  <div class="two">
+    <article class="card">
+      <h3>R(3,t) is now pinned within a factor of 2</h3>
+      <p class="sub">Both bounds have the form c·t²/log t. The lower constant c has doubled since 2013. Shearer's upper constant 1 has stood since 1983.</p>
+      <div class="line3" id="r3t"></div>
+    </article>
+    <article class="card">
+      <h3>R(4,t): a claimed match of the log power</h3>
+      <p class="sub">Both bounds have the form t³/(log t)ᵃ. The upper bound has a = 2. A preprint under review claims a = 2 for the lower bound too.</p>
+      <div class="rows" id="r4t"></div>
+    </article>
+  </div>
+</section>
+
+<section class="band" id="small" aria-labelledby="small-h">
+  <h2 id="small-h">What a Ramsey bound looks like</h2>
+  <div class="two">
+    <figure class="card paley">
+      <svg id="paley" viewBox="-210 -210 420 420" role="img" aria-labelledby="paley-t"><title id="paley-t">The Paley colouring of K17</title></svg>
+      <figcaption>
+        <p>Colour each edge of K₁₇ red when its endpoints differ by a square mod 17, otherwise blue. No four vertices are joined in one colour, so R(4,4) &gt; 17.</p>
+        <p class="pick"><button type="button" id="pick">Pick four vertices</button> <span id="pick-out" aria-live="polite">Or tap vertices to choose your own.</span></p>
+      </figcaption>
+    </figure>
+    <div class="card">
+      <h3>Small values with proofs you can rerun</h3>
+      <p class="sub">Exact values come from Lean formalizations. Lower bounds come from explicit graphs, and the replayed ones were checked here.</p>
+      <div class="chips" id="exact"></div>
+      <h3 class="mt">Bounds still open</h3>
+      <div class="rows" id="open"></div>
+      <h3 class="mt">Check a witness graph yourself</h3>
+      <div class="code"><pre><code id="cmd">python3 scripts/witness.py --fetch 6-8-137-1</code></pre><button type="button" id="copy">Copy</button></div>
+      <p class="sub">The expected output is <code>PASS 6-8-137-1  R(6,8) &gt;= 138</code>.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band foot">
+  <div>
+    <p><strong>Awesome Ramsey Numbers</strong> is a curated, machine-checked index of two-colour graph Ramsey bounds. Every number on this page is generated from the repository's data files.</p>
+    <p class="sub" id="updated"></p>
+  </div>
+  <nav class="links" aria-label="Project links">
+    <a id="f-repo" href="https://github.com/jackal092927/awesome-ramsey-numbers">Repository</a>
+    <a id="f-data" href="https://github.com/jackal092927/awesome-ramsey-numbers/blob/main/data/results.json">Data</a>
+    <a id="f-contrib" href="https://github.com/jackal092927/awesome-ramsey-numbers/blob/main/CONTRIBUTING.md">Contribute</a>
+  </nav>
+</footer>
+
+<script src="data.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

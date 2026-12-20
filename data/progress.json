@@ -1,0 +1,84 @@
+{
+  "updated": "2026-12-20",
+  "series": [
+    {
+      "id": "diagonal-upper",
+      "title": "Upper bound on the diagonal base",
+      "symbol": "C_R",
+      "better": "lower",
+      "points": [
+        {"ref": "es", "first": "1935", "value": 4, "text": "4", "short": "Erdős–Szekeres"},
+        {"ref": "cgms", "first": "2023-03-16", "value": 3.9921875, "text": "4 − 2⁻⁷", "tex": "4-2^{-7}", "short": "Campos et al.",
+         "dating": "arXiv v1. The paper proves the theorem with ε = 2⁻⁷."},
+        {"ref": "gnnw", "first": "2024-07-26", "value": 3.8, "text": "3.8", "short": "Gupta et al.",
+         "dating": "arXiv v1 already states 3.8^(k+o(k)). The catalogue cites v2."},
+        {"ref": "lu-wang", "first": "2026-09-13", "value": 3.69507, "text": "3.69507", "short": "Lu & Wang"},
+        {"ref": "zbs", "first": "2026-10-15", "value": 3.4986238, "text": "3.4986238", "short": "Zhao et al."},
+        {"ref": "cfw", "first": "2026-12-03", "value": 3.4451, "text": "3.4451", "short": "Chen, Fan & Wang"},
+        {"ref": "kl", "first": "2026-12-14", "value": 3.546, "text": "3.546", "short": "Kim & Liu"},
+        {"ref": "subthree", "first": "2026-12-15", "value": 2.9921, "text": "2.9921", "short": "Swarm Math",
+         "dating": "Commit date of the pinned Lean file that states the bound."},
+        {"ref": "tanaka", "first": "2026-12-16", "value": 3.115, "text": "623/200 = 3.115", "tex": "623/200=3.115", "short": "Tanaka",
+         "dating": "Preprint v1. Its abstract does not cite Swarm Math."},
+        {"ref": "row", "first": "2026-12-17", "value": 3.1049885226, "text": "3.1049885226", "short": "Grenfell"},
+        {"ref": "pooled", "first": "2026-12-19", "value": 2.982452653218337, "text": "e^1.092746 < 2.982453", "tex": "e^{1.092746}<2.982453", "short": "Grenfell",
+         "dating": "Preprint v1 and v3 appeared the same day. The catalogue cites v3."}
+      ]
+    },
+    {
+      "id": "diagonal-lower",
+      "title": "Lower bound on the diagonal base",
+      "symbol": "C_R",
+      "better": "higher",
+      "points": [
+        {"ref": "erdos", "first": "1947", "value": 1.4142135623730951, "text": "√2", "short": "Erdős"},
+        {"ref": "spencer", "first": "1975", "value": 1.4142135623730951, "text": "√2", "short": "Spencer",
+         "dating": "Doubles the leading factor. The base is unchanged."}
+      ]
+    },
+    {
+      "id": "r3t-lower",
+      "title": "Lower constant for R(3,t)",
+      "symbol": "c",
+      "better": "higher",
+      "points": [
+        {"ref": "bk", "first": "2013-02-24", "value": 0.25, "text": "1/4", "short": "Bohman & Keevash",
+         "dating": "arXiv v1. The journal version appeared in 2021."},
+        {"ref": "fgm", "first": "2013-02-25", "value": 0.25, "text": "1/4", "short": "Fiz Pontiveros et al.",
+         "dating": "arXiv v1, independent of Bohman and Keevash. The journal version appeared in 2020."},
+        {"ref": "cjms", "first": "2025-05-19", "value": 0.3333333333333333, "text": "1/3", "short": "Campos et al."},
+        {"ref": "hhkp", "first": "2025-10-22", "value": 0.5, "text": "1/2", "short": "Hefty et al.",
+         "dating": "arXiv v1 already claims 1/2. The catalogue cites v3."}
+      ]
+    },
+    {
+      "id": "r3t-upper",
+      "title": "Upper constant for R(3,t)",
+      "symbol": "c",
+      "better": "lower",
+      "points": [
+        {"ref": "shearer", "first": "1983", "value": 1, "text": "1", "short": "Shearer"}
+      ]
+    },
+    {
+      "id": "r4t-lower",
+      "title": "Log power in the R(4,t) lower bound",
+      "symbol": "a",
+      "better": "lower",
+      "points": [
+        {"ref": "mv", "first": "2024", "value": 4, "text": "4", "short": "Mattheus & Verstraëte"},
+        {"ref": "chen", "first": "2026-12-16", "value": 2, "text": "2", "short": "K. Chen",
+         "dating": "Claimed. Review pending."}
+      ]
+    },
+    {
+      "id": "r4t-upper",
+      "title": "Log power in the R(4,t) upper bound",
+      "symbol": "a",
+      "better": "higher",
+      "points": [
+        {"ref": "aks", "first": "1980", "value": 2, "text": "2", "short": "Ajtai, Komlós & Szemerédi"}
+      ]
+    }
+  ]
+}

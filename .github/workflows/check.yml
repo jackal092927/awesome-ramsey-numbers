@@ -15,5 +15,7 @@ jobs:
           persist-credentials: false
       - name: Validate data and generated pages
         run: python3 scripts/catalogue.py
+      - name: Validate progress series, chart, site data and README table
+        run: python3 scripts/progress.py
       - name: Run offline tests
         run: python3 -m unittest discover -s tests -v

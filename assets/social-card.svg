@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-labelledby="t d" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title id="t">Diagonal Ramsey record: the base C in R(k,k) ≤ C^k fell from 4 to 2.9825</title>
+<desc id="d">Step chart of the best known upper bound on the limsup of R(k,k)^(1/k), from Erdős and Szekeres (1935) to Grenfell (19 Dec 2026). The lower bound √2 lies below the chart.</desc>
+<style>
+.ink{fill:#eef0f3}.sub{fill:#9aa1ab}.dim{fill:#6c727c}.grid{stroke:#232730;stroke-width:1}
+.v{font-weight:700;font-size:16px;fill:#eef0f3}.n{font-size:13px;fill:#9aa1ab}
+</style>
+<defs>
+<radialGradient id="g1" cx="0.12" cy="0.1" r="0.7"><stop offset="0" stop-color="#ff5a4e" stop-opacity=".16"/><stop offset="1" stop-color="#ff5a4e" stop-opacity="0"/></radialGradient>
+<radialGradient id="g2" cx="0.95" cy="1" r="0.6"><stop offset="0" stop-color="#4c8dff" stop-opacity=".14"/><stop offset="1" stop-color="#4c8dff" stop-opacity="0"/></radialGradient>
+<linearGradient id="fall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5a4e" stop-opacity=".22"/><stop offset="1" stop-color="#ff5a4e" stop-opacity="0"/></linearGradient>
+</defs>
+<rect width="1280" height="640" rx="20" fill="#0f1115"/><rect width="1280" height="640" rx="20" fill="url(#g1)"/><rect width="1280" height="640" rx="20" fill="url(#g2)"/>
+<text x="72" y="62" class="sub" font-size="17">Awesome Ramsey Numbers · diagonal record</text>
+<text x="72" y="108" class="ink" font-size="38" font-weight="700">R(k,k) ≤ Cᵏ. The best C fell from 4 to 2.9825</text>
+<text x="72" y="144" class="sub" font-size="18">The record stood at 4 for 88 years. 10 results since 2023, 8 of them in 2026. 6 of the 11 upper bounds have Lean proofs.</text>
+<text x="163.5" y="204" text-anchor="middle" class="dim" font-size="13">1935–2022</text>
+<rect x="255.0" y="184" width="274.6" height="360" fill="#ffffff" fill-opacity=".028"/>
+<text x="392.3" y="204" text-anchor="middle" class="dim" font-size="13">2023 – Aug 2026</text>
+<line x1="255.0" y1="184" x2="255.0" y2="544" stroke="#2c313b" stroke-dasharray="2 4"/>
+<text x="644.0" y="204" text-anchor="middle" class="dim" font-size="13">Sep – Nov 2026</text>
+<line x1="529.6" y1="184" x2="529.6" y2="544" stroke="#2c313b" stroke-dasharray="2 4"/>
+<rect x="758.4" y="184" width="457.6" height="360" fill="#ffffff" fill-opacity=".028"/>
+<text x="987.2" y="204" text-anchor="middle" class="dim" font-size="13">December 2026</text>
+<line x1="758.4" y1="184" x2="758.4" y2="544" stroke="#2c313b" stroke-dasharray="2 4"/>
+<line x1="72" y1="506.7" x2="1216" y2="506.7" class="grid"/>
+<text x="60" y="510.7" text-anchor="end" class="dim" font-size="13">3</text>
+<line x1="72" y1="440.2" x2="1216" y2="440.2" class="grid"/>
+<text x="60" y="444.2" text-anchor="end" class="dim" font-size="13">3.25</text>
+<line x1="72" y1="373.7" x2="1216" y2="373.7" class="grid"/>
+<text x="60" y="377.7" text-anchor="end" class="dim" font-size="13">3.5</text>
+<line x1="72" y1="307.1" x2="1216" y2="307.1" class="grid"/>
+<text x="60" y="311.1" text-anchor="end" class="dim" font-size="13">3.75</text>
+<line x1="72" y1="240.6" x2="1216" y2="240.6" class="grid"/>
+<text x="60" y="244.6" text-anchor="end" class="dim" font-size="13">4</text>
+<line x1="72" y1="544" x2="1216" y2="544" stroke="#3a3f4a"/>
+<line x1="108.2" y1="544" x2="108.2" y2="549" stroke="#3a3f4a"/><text x="108.2" y="566" text-anchor="middle" class="dim" font-size="13">1950</text>
+<line x1="208.8" y1="544" x2="208.8" y2="549" stroke="#3a3f4a"/><text x="208.8" y="566" text-anchor="middle" class="dim" font-size="13">2000</text>
+<line x1="329.9" y1="544" x2="329.9" y2="549" stroke="#3a3f4a"/><text x="329.9" y="566" text-anchor="middle" class="dim" font-size="13">2024</text>
+<line x1="404.9" y1="544" x2="404.9" y2="549" stroke="#3a3f4a"/><text x="404.9" y="566" text-anchor="middle" class="dim" font-size="13">2025</text>
+<line x1="479.8" y1="544" x2="479.8" y2="549" stroke="#3a3f4a"/><text x="479.8" y="566" text-anchor="middle" class="dim" font-size="13">2026</text>
+<line x1="605.0" y1="544" x2="605.0" y2="549" stroke="#3a3f4a"/><text x="605.0" y="566" text-anchor="middle" class="dim" font-size="13">Oct</text>
+<line x1="683.0" y1="544" x2="683.0" y2="549" stroke="#3a3f4a"/><text x="683.0" y="566" text-anchor="middle" class="dim" font-size="13">Nov</text>
+<line x1="910.9" y1="544" x2="910.9" y2="549" stroke="#3a3f4a"/><text x="910.9" y="566" text-anchor="middle" class="dim" font-size="13">8 Dec</text>
+<line x1="1063.5" y1="544" x2="1063.5" y2="549" stroke="#3a3f4a"/><text x="1063.5" y="566" text-anchor="middle" class="dim" font-size="13">15 Dec</text>
+<path d="M78.0,240.6 L270.2,240.6 L270.2,242.7 L372.3,242.7 L372.3,293.8 L559.8,293.8 L559.8,321.8 L640.2,321.8 L640.2,374.0 L802.0,374.0 L802.0,388.3 L1063.5,388.3 L1063.5,508.8 L1150.6,508.8 L1150.6,511.4 L1216.0,511.4 L1216.0,544 L78.0,544 Z" fill="url(#fall)"/>
+<path d="M78.0,240.6 L270.2,240.6 L270.2,242.7 L372.3,242.7 L372.3,293.8 L559.8,293.8 L559.8,321.8 L640.2,321.8 L640.2,374.0 L802.0,374.0 L802.0,388.3 L1063.5,388.3 L1063.5,508.8 L1150.6,508.8 L1150.6,511.4 L1216.0,511.4" fill="none" stroke="#ff5a4e" stroke-opacity="0.08" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M78.0,240.6 L270.2,240.6 L270.2,242.7 L372.3,242.7 L372.3,293.8 L559.8,293.8 L559.8,321.8 L640.2,321.8 L640.2,374.0 L802.0,374.0 L802.0,388.3 L1063.5,388.3 L1063.5,508.8 L1150.6,508.8 L1150.6,511.4 L1216.0,511.4" fill="none" stroke="#ff5a4e" stroke-opacity="0.18" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M78.0,240.6 L270.2,240.6 L270.2,242.7 L372.3,242.7 L372.3,293.8 L559.8,293.8 L559.8,321.8 L640.2,321.8 L640.2,374.0 L802.0,374.0 L802.0,388.3 L1063.5,388.3 L1063.5,508.8 L1150.6,508.8 L1150.6,511.4 L1216.0,511.4" fill="none" stroke="#ff5a4e" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1041.7" cy="361.4" r="4.5" fill="none" stroke="#9aa1ab" stroke-width="1.6"/>
+<path d="M1085.3,470.1 L1091.3,476.1 L1085.3,482.1 L1079.3,476.1 Z" fill="none" stroke="#9aa1ab" stroke-width="1.6"/>
+<path d="M1107.0,472.8 L1113.0,478.8 L1107.0,484.8 L1101.0,478.8 Z" fill="none" stroke="#9aa1ab" stroke-width="1.6"/>
+<circle cx="78.0" cy="240.6" r="6" fill="#ff5a4e" stroke="#0f1115" stroke-width="2.5"/>
+<g><text x="88.0" y="262.6" class="v">4</text><text x="88.0" y="278.6" class="n">Erdős–Szekeres</text></g>
+<circle cx="270.2" cy="242.7" r="6" fill="#ff5a4e" stroke="#0f1115" stroke-width="2.5"/>
+<g><text x="280.2" y="264.7" class="v">3.9922</text><text x="280.2" y="280.7" class="n">Campos et al.</text></g>
+<circle cx="372.3" cy="293.8" r="6" fill="#ff5a4e" stroke="#0f1115" stroke-width="2.5"/>
+<g><text x="382.3" y="315.8" class="v">3.8</text><text x="382.3" y="331.8" class="n">Gupta et al.</text></g>
+<path d="M559.8,314.3 L567.3,321.8 L559.8,329.3 L552.3,321.8 Z" fill="#ff5a4e" stroke="#0f1115" stroke-width="2.5"/>
+<g><text x="569.8" y="343.8" class="v">3.6951</text><text x="569.8" y="359.8" class="n">Lu &amp; Wang</text></g>
+<path d="M640.2,366.5 L647.7,374.0 L640.2,381.5 L632.7,374.0 Z" fill="#ff5a4e" stroke="#0f1115" stroke-width="2.5"/>
+<g><text x="650.2" y="396.0" class="v">3.4987</text><text x="650.2" y="412.0" class="n">Zhao et al.</text></g>
+<circle cx="802.0" cy="388.3" r="6" fill="#ff5a4e" stroke="#0f1115" stroke-width="2.5"/>
+<g><text x="812.0" y="410.3" class="v">3.4451</text><text x="812.0" y="426.3" class="n">Chen, Fan &amp; Wang</text></g>
+<path d="M1063.5,501.3 L1071.0,508.8 L1063.5,516.3 L1056.0,508.8 Z" fill="#ff5a4e" stroke="#0f1115" stroke-width="2.5"/>
+<g><text x="1073.5" y="530.8" class="v">2.9921</text><text x="1073.5" y="546.8" class="n">Swarm Math</text></g>
+<path d="M1150.6,503.9 L1158.1,511.4 L1150.6,518.9 L1143.1,511.4 Z" fill="#ff5a4e" stroke="#0f1115" stroke-width="2.5"/>
+<g><text x="1160.6" y="542.4" class="v" style="font-size:24px">2.9825</text><text x="1160.6" y="560.4" class="n">Grenfell, 19 Dec</text></g>
+<text x="184.1" y="226.6" text-anchor="middle" class="sub" font-size="14">88 years at 4ᵏ</text>
+<path d="M79.0,593.5 L86.5,601.0 L79.0,608.5 L71.5,601.0 Z" fill="#ff5a4e" stroke="#0f1115" stroke-width="2.5"/>
+<text x="92" y="606" class="sub" font-size="14">Lean proof</text>
+<circle cx="195.0" cy="601.0" r="6" fill="#ff5a4e" stroke="#0f1115" stroke-width="2.5"/>
+<text x="208.0" y="606" class="sub" font-size="14">Paper or project</text>
+<circle cx="360.2" cy="601.0" r="4.5" fill="none" stroke="#9aa1ab" stroke-width="1.6"/>
+<text x="373.2" y="606" class="sub" font-size="14">Hollow: not a record when it appeared</text>
+<text x="1216" y="606" text-anchor="end" class="dim" font-size="14">Lower bound √2 ≈ 1.414 (Erdős 1947) is far below the chart</text>
+</svg>

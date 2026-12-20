@@ -21,14 +21,17 @@ Source dates refer to the cited version, paper, announcement or graph listing. A
 2. For a finite bound set `parameters` to the two clique sizes in ascending order and `value` to the bound. Use a separate row for each direction. A graph ID encodes the parameters, order and serial number. A lower bound from a graph must equal its order plus one.
 3. For Lean, add a matching ID to [data/lean.json](data/lean.json) with a full commit, relative source path and exported name. Record whether the author or an audit supplies the dependency information. Leave `replayed` false until a separate replay receipt format is implemented. A successful rebuild report should include the toolchain, pinned dependencies, exact commands, theorem type, axioms and log digest.
 4. To record a graph check, download the public graph6 record, inspect its provenance and run `scripts.witness.evaluate` on the bytes. Save the returned fields and ISO check date in [certificates/replays.json](certificates/replays.json). Then re-run the command below. A timeout is unresolved. Preserve earlier records if a later graph improves a bound.
-5. Keep estimates with missing hypotheses, disputed arguments and unexamined leads in the [review queue](research-agenda/README.md). Spell out any dependency on another result. Include a public reference and the question to settle.
+5. For a new upper bound on the diagonal base, or a new constant for $R(3,t)$ or $R(4,t)$, also add a point to [data/progress.json](data/progress.json). Give the result ID, the numeric value and the date the bound first appeared in public. Explain in `dating` when that date differs from the cited version. The script marks records itself and redraws the chart, the website data and the README table.
+6. Keep estimates with missing hypotheses, disputed arguments and unexamined leads in the [review queue](research-agenda/README.md). Spell out any dependency on another result. Include a public reference and the question to settle.
 
 ```sh
 python3 scripts/catalogue.py --write
+python3 scripts/progress.py --write
 python3 scripts/catalogue.py
+python3 scripts/progress.py
 python3 -m unittest discover -s tests -v
 # Optional, downloads the external witnesses
 python3 scripts/witness.py --fetch
 ```
 
-The offline checks validate data consistency, local links and the small-graph solver. They cannot establish a theorem, confirm journal status or rerun Lean. Networked graph checks are opt-in. Link external work with attribution and respect the source terms. Please keep unpublished work and private repository links out of issues and pull requests.
+The website in [site](site/index.html) reads only generated data and deploys from `main`. To refresh the share image and video in [assets](assets/descent.svg), see the header of [media.js](scripts/media.js). The offline checks validate data consistency, local links and the small-graph solver. They cannot establish a theorem, confirm journal status or rerun Lean. Networked graph checks are opt-in. Link external work with attribution and respect the source terms. Please keep unpublished work and private repository links out of issues and pull requests.
