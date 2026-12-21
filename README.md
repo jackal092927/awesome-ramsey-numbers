@@ -8,10 +8,10 @@
 
 <!-- badges:start -->
 ![record: C ≤ 2.9819](https://img.shields.io/badge/record-C%20%E2%89%A4%202.9819-ff5a4e?style=for-the-badge&labelColor=1b1e24)
-![results tracked: 53](https://img.shields.io/badge/results%20tracked-53-4c8dff?style=for-the-badge&labelColor=1b1e24)
-![Lean pins: 11](https://img.shields.io/badge/Lean%20pins-11-4c8dff?style=for-the-badge&labelColor=1b1e24)
+![results tracked: 57](https://img.shields.io/badge/results%20tracked-57-4c8dff?style=for-the-badge&labelColor=1b1e24)
+![Lean pins: 12](https://img.shields.io/badge/Lean%20pins-12-4c8dff?style=for-the-badge&labelColor=1b1e24)
 ![graph replays: 5](https://img.shields.io/badge/graph%20replays-5-4c8dff?style=for-the-badge&labelColor=1b1e24)
-![updated: 2026-12-20](https://img.shields.io/badge/updated-2026--12--20-3a3f4a?style=for-the-badge&labelColor=1b1e24)
+![updated: 2026-12-21](https://img.shields.io/badge/updated-2026--12--21-3a3f4a?style=for-the-badge&labelColor=1b1e24)
 <!-- badges:end -->
 
 [**Website**](https://jackal092927.github.io/awesome-ramsey-numbers/) · [Bounds](diagonal/README.md) · [Lean proofs](formalizations/README.md) · [Graph checks](certificates/README.md) · [Contribute](CONTRIBUTING.md)
@@ -35,11 +35,12 @@ First public | Upper bound on $C$ | Drop | Result | Evidence
 13 Sep 2026 | $3.69507$ | −0.1049 | [Lu & Wang](https://arxiv.org/abs/2609.14525v1) | Preprint · [Lean](https://github.com/sichen-wang/diagonal-ramsey-numbers/blob/5ec98f470c43be747ea638f796d1494f9b4c0177/lean/src/RamseyCurrent/Main.lean)
 15 Oct 2026 | $3.4986238$ | −0.1964 | [Zhao, Booth-Clibborn & Schwahn](https://williamboothclibborn.com/blog/diagonal-ramsey/) | Project · [Lean](https://github.com/w2ll2am/diagonal-ramsey/blob/c2875f33a9d5c89f71c68f51b5767550570b5603/SharpBound.lean)
 3 Dec 2026 | $3.4451$ | −0.0535 | [Chen, Fan & Wang](https://arxiv.org/abs/2612.04894v1) | Preprint
-15 Dec 2026 | $2.9921$ | −0.4530 | [Sukhatankar / Swarm Math](https://github.com/wamlat/swarm-math/tree/f1ae579423838533405f9c3c84d616667760427a/diagonal-ramsey-2.9921) | Project · [Lean](https://github.com/wamlat/swarm-math/blob/f1ae579423838533405f9c3c84d616667760427a/diagonal-ramsey-2.9921/RamseyLean/Subthree/RamseyBound.lean)
+15 Dec 2026 | $3.4271$ | −0.0180 | [Gu](https://aixiv.online/abs/2612.04790) | Preprint
+15 Dec 2026 | $2.9921$ | −0.4350 | [Sukhatankar / Swarm Math](https://github.com/wamlat/swarm-math/tree/f1ae579423838533405f9c3c84d616667760427a/diagonal-ramsey-2.9921) | Project · [Lean](https://github.com/wamlat/swarm-math/blob/f1ae579423838533405f9c3c84d616667760427a/diagonal-ramsey-2.9921/RamseyLean/Subthree/RamseyBound.lean)
 19 Dec 2026 | $e^{1.092746}<2.982453$ | −0.0096 | [Grenfell](https://hexagonmath.org/pdf/2612.04268v3) | Preprint · [Lean](https://github.com/macklpgr/ramsey-pooled-prices/blob/7d6658d7ac5511deeae0b3347d764a5555c1f050/revision3/Window/Final.lean)
 20 Dec 2026 | $e^{1.092548494432196}<2.9818636603802120$ | −0.0006 | [Xin](https://github.com/jackal092927/awesome-ramsey-numbers/blob/main/ours/README.md) · this project | Project · [Lean](https://github.com/jackal092927/awesome-ramsey-numbers/blob/main/ours/README.md), release pending
 
-Not records when they appeared: [Kim & Liu](https://arxiv.org/abs/2612.22375v1) 3.546 (14 Dec 2026) · [Tanaka](https://hexagonmath.org/pdf/2612.02856v1) 3.115 (16 Dec 2026) · [Grenfell](https://hexagonmath.org/pdf/2612.03629v1) 3.105 (17 Dec 2026).
+Not records when they appeared: [Kim & Liu](https://arxiv.org/abs/2612.22375v1) 3.546 (14 Dec 2026) · [Tanaka](https://hexagonmath.org/pdf/2612.02856v1) 3.115 (16 Dec 2026) · [Wright](https://github.com/d3lefts/d3lefts/tree/92fdb3f0766bfac557cb583f8125dd9181d4cc04/research/optimization-constants/2026-12-16/17a) 3.424 (16 Dec 2026) · [Grenfell](https://hexagonmath.org/pdf/2612.03629v1) 3.105 (17 Dec 2026) · [Tiruviluamala](https://github.com/theslyprofessor/opt-certs-2026-12/tree/059163751e408b5b9ebebb0ce750ddda023480d0/C_17a_v2) 3.42 (18 Dec 2026) · [Du](https://github.com/math-optimization-problems/c17a-diagonal-ramsey/tree/5f66d3c0025ade6c53795210d15fe1a24ca35511/upper-bound-lean) 3.418 (18 Dec 2026).
 
 Conditional, not counted: [This project](https://github.com/jackal092927/ramsey-bounds-reproducible) 3.780685290 (30 Aug 2026). Conditional on three interfaces from Yang and Mao, arXiv 2608.01962v1. Interval arithmetic certifies the base. No starting k is given.
 
