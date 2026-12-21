@@ -53,6 +53,17 @@
     "replayed": false
   },
   {
+    "id": "du",
+    "repository": "math-optimization-problems/c17a-diagonal-ramsey",
+    "commit": "5f66d3c0025ade6c53795210d15fe1a24ca35511",
+    "path": "upper-bound-lean/Solution.lean",
+    "declaration": "C17aRamsey.diagonal_ramsey_upper_bound",
+    "trust": "standard",
+    "review": "source inspected",
+    "audit": "upper-bound-lean/comparator.json",
+    "replayed": false
+  },
+  {
     "id": "pooled",
     "repository": "macklpgr/ramsey-pooled-prices",
     "commit": "7d6658d7ac5511deeae0b3347d764a5555c1f050",

@@ -110,6 +110,19 @@
     "note": "A weighted book proof with hand-checkable parameters."
   },
   {
+    "id": "gu-upper",
+    "section": "diagonal",
+    "kind": "upper",
+    "date": "2026-12-15",
+    "authors": "Gu",
+    "title": "Upper and lower bounds for diagonal Ramsey numbers",
+    "url": "https://aixiv.online/abs/2612.04790",
+    "publication": "preprint",
+    "claim": "R(k,k)\\le3.4271^k",
+    "note": "Raises one weight step by step in the two-set score of Chen, Fan and Wang. The exact base is $e^{1.231710090315862}=3.42708515\\ldots$. An exact-rational Python script checks the numerical part, and Kawane replayed it on 15 December, assuming the paper's analytic lemmas. The author's claim has not been independently checked.",
+    "also": "https://zenodo.org/records/25225278"
+  },
+  {
     "id": "subthree",
     "section": "diagonal",
     "kind": "upper",
@@ -134,6 +147,18 @@
     "note": "Two simultaneous neighbourhoods. The export file proves the interface."
   },
   {
+    "id": "wright",
+    "section": "diagonal",
+    "kind": "upper",
+    "date": "2026-12-16",
+    "authors": "Wright (NIGHTFALL)",
+    "title": "An off-diagonal refinement for the exponential growth of diagonal Ramsey numbers",
+    "url": "https://github.com/d3lefts/d3lefts/tree/92fdb3f0766bfac557cb583f8125dd9181d4cc04/research/optimization-constants/2026-12-16/17a",
+    "publication": "project",
+    "claim": "C_R<3.424434455",
+    "note": "Builds on Gu's lemmas and checker. The exponent is $1230936335241469/10^{15}$. The author describes the Python replay as machine verification by the author, not an outside replay."
+  },
+  {
     "id": "row",
     "section": "diagonal",
     "kind": "upper",
@@ -144,6 +169,30 @@
     "publication": "preprint",
     "claim": "R(k,k)\\le\\lfloor3.1049885226^k\\rfloor",
     "note": "Extends Tanaka by retaining differences between row second moments."
+  },
+  {
+    "id": "tiruviluamala",
+    "section": "diagonal",
+    "kind": "upper",
+    "date": "2026-12-18",
+    "authors": "Tiruviluamala",
+    "title": "Exact rational/integer certificate for C_17a",
+    "url": "https://github.com/theslyprofessor/opt-certs-2026-12/tree/059163751e408b5b9ebebb0ce750ddda023480d0/C_17a_v2",
+    "publication": "project",
+    "claim": "C_R<3.420378687",
+    "note": "Uses only lemmas proved in Gu's fifth version. Improves the author's own $3.421156003$ of 17 December. An exact-rational Python certificate rejects eight negative controls. No Lean proof."
+  },
+  {
+    "id": "du",
+    "section": "diagonal",
+    "kind": "upper",
+    "date": "2026-12-18",
+    "authors": "Du",
+    "title": "Diagonal Ramsey upper bound C_17 ≤ 341783/100000, Lean formalization",
+    "url": "https://github.com/math-optimization-problems/c17a-diagonal-ramsey/tree/5f66d3c0025ade6c53795210d15fe1a24ca35511/upper-bound-lean",
+    "publication": "project",
+    "claim": "R(k,k)\\le\\lceil(341783/100000)^k\\rceil",
+    "note": "Adapts Gu's weight-raising recursion. The Lean statement uses Mathlib's clique-free graphs and holds for all sufficiently large $k$, with no explicit starting point. Its certificates are checked by the kernel, without compiled evaluation. The README calls it unreviewed and prepared with AI assistance."
   },
   {
     "id": "pooled",
@@ -224,7 +273,7 @@
     "url": "https://aixiv.online/abs/2612.04790",
     "publication": "preprint",
     "claim": "R(k,k)>\\tfrac{\\sqrt2}{e}2^{k/2}\\big(k+\\tfrac12\\log k+\\tfrac12\\log(2\\pi)-3-\\varepsilon\\big)",
-    "note": "Sharpens the lower-order terms of Spencer's bound by refining the hypergraph two-colouring criterion. The base stays $\\sqrt2$. The authors' claim has not been independently checked.",
+    "note": "Sharpens the lower-order terms of Spencer's bound by refining the hypergraph two-colouring criterion. The base stays $\\sqrt2$. The author's claim has not been independently checked.",
     "also": "https://zenodo.org/records/25225278"
   },
   {

@@ -400,9 +400,19 @@ def svg_chart(data, animate=True, W=1280, H=640):
                f'stroke-linecap="round"{trace}/>')
     # Markers: hollow and lower-bound marks first, so record markers sit on top.
     marks, labels = [], Labels(L - 40, W - 12, T - 26, B - 4)
+    # Points that would sit on top of another mark move right until both can be seen.
+    taken, moved = [(X(p["first"]), Y(p["value"])) for p in recs], {}
+
+    def dodge(x, y):
+        while any(math.hypot(a - x, b - y) < 9 for a, b in taken):
+            x += 9
+        taken.append((x, y))
+        return x
+
     for p in up:
         if not p["record"]:
-            x, y = X(p["first"]), Y(p["value"])
+            y = Y(p["value"])
+            x = moved[p["id"]] = dodge(X(p["first"]), y)
             marks.append(marker(p, x, y, RED, False, extra=anim("pop", at(pts, seg, total, x) + .2)))
             if p["ours"]:
                 marks.append(halo(x, y, 11, anim("pop", at(pts, seg, total, x) + .2)))
@@ -417,7 +427,7 @@ def svg_chart(data, animate=True, W=1280, H=640):
             marks.append(halo(x, y, extra=anim("pop", delay + .1)))
     # Reserve the space of every mark before placing any label.
     for p in up + lo:
-        x, y = X(p["first"]), (y_low if p in lo else Y(p["value"]))
+        x, y = moved.get(p["id"], X(p["first"])), (y_low if p in lo else Y(p["value"]))
         r = 13 if p["ours"] else 7
         labels.block((x - r, x + r, y - r, y + r))
     xa, xb = X(recs[0]["first"]), X(recs[1]["first"])

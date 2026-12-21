@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20",
+  "updated": "2026-12-21",
   "series": [
     {
       "id": "diagonal-upper",
@@ -15,9 +15,13 @@
         {"ref": "zbs", "first": "2026-10-15", "value": 3.4986238, "text": "3.4986238", "short": "Zhao et al."},
         {"ref": "cfw", "first": "2026-12-03", "value": 3.4451, "text": "3.4451", "short": "Chen, Fan & Wang"},
         {"ref": "kl", "first": "2026-12-14", "value": 3.546, "text": "3.546", "short": "Kim & Liu"},
-        {"ref": "subthree", "first": "2026-12-15", "value": 2.9921, "text": "2.9921", "short": "Swarm Math", "dating": "Commit date of the pinned Lean file that states the bound."},
+        {"ref": "gu-upper", "first": "2026-12-15", "value": 3.427085153177872, "text": "3.4271", "short": "Gu", "dating": "Zenodo version 5, created at 01:19 UTC on 15 December, eight hours before the Swarm Math commit. Version 2 had given 3.44155 late on 14 December."},
+        {"ref": "subthree", "first": "2026-12-15", "value": 2.9921, "text": "2.9921", "short": "Swarm Math", "dating": "Commit time of the pinned Lean file that states the bound, 09:10 UTC on 15 December."},
         {"ref": "tanaka", "first": "2026-12-16", "value": 3.115, "text": "623/200 = 3.115", "tex": "623/200=3.115", "short": "Tanaka", "dating": "Preprint v1. Its abstract does not cite Swarm Math."},
+        {"ref": "wright", "first": "2026-12-16", "value": 3.4244344542783334, "text": "3.424434455", "short": "Wright"},
         {"ref": "row", "first": "2026-12-17", "value": 3.1049885226, "text": "3.1049885226", "short": "Grenfell"},
+        {"ref": "tiruviluamala", "first": "2026-12-18", "value": 3.420378686212919, "text": "3.420378687", "short": "Tiruviluamala", "dating": "Repository created on 18 December. Version 1 gave 3.421156003 on 17 December."},
+        {"ref": "du", "first": "2026-12-18", "value": 3.41783, "text": "3.41783", "short": "Du", "dating": "Repository created at 10:06 UTC on 18 December. Its commits carry 17 December dates."},
         {"ref": "pooled", "first": "2026-12-19", "value": 2.982452653218337, "text": "e^1.092746 < 2.982453", "tex": "e^{1.092746}<2.982453", "short": "Grenfell", "dating": "Preprint v1 and v3 appeared the same day. The catalogue cites v3."},
         {"ref": "xin-2981864", "first": "2026-12-20", "value": 2.981863660380212, "text": "e^1.092548494 < 2.9818637", "tex": "e^{1.092548494432196}<2.9818636603802120", "short": "This project", "dating": "The complete Lean check finished on 20 December 2026. It becomes public with this repository."}
       ]

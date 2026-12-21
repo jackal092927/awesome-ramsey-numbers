@@ -172,9 +172,12 @@ const draw = () => {
     return `<circle cx="${x}" cy="${y}" r="${filled ? 6 : 4.5}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"${dash}/>` + ring;
   };
   const hits = [];
+  // Points that would sit on top of another mark move right until both can be seen and hovered.
+  const taken = recs.filter(shown).map(p => [X(p.first), Y(p.value)]);
+  const dodge = (x, y) => { while (taken.some(([a, b]) => Math.hypot(a - x, b - y) < 9)) x += 9; taken.push([x, y]); return x; };
   for (const p of up.filter(p => !p.record)) {
     if (!shown(p)) continue;
-    const x = X(p.first), y = Y(p.value);
+    const y = Y(p.value), x = dodge(X(p.first), y);
     o.push(marker(p, x, y, false));
     hits.push({p, x, y});
   }
