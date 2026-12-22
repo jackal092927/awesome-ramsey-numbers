@@ -277,7 +277,7 @@ window.RAMSEY = {
     },
     {
      "id": "xin-2981864",
-     "first": "2026-12-20",
+     "first": "2026-12-22",
      "value": 2.981863660380212,
      "text": "e^1.092548494 < 2.9818637",
      "tex": "e^{1.092548494432196}<2.9818636603802120",
@@ -287,12 +287,12 @@ window.RAMSEY = {
      "record": true,
      "conditional": false,
      "ours": true,
-     "dating": "The complete Lean check finished on 20 December 2026. It becomes public with this repository.",
+     "dating": "The complete Lean check finished on 20 December 2026. The proof and the paper were published on 22 December.",
      "authors": "Xin",
      "title": "A retuned pooled-price certificate for the diagonal Ramsey descent",
      "url": "https://github.com/jackal092927/diagonal-ramsey-upper-bound",
      "also": "",
-     "cited": "2026-12-20",
+     "cited": "2026-12-22",
      "publication": "Project",
      "claim": "C_R\\le\\exp(1.092548494432196)<2.9818636603802120",
      "note": "Refines the grid and the early offers of Grenfell's third revision and keeps its price table. The complete Lean link uses the standard axioms and eight native checks. No starting k is given.",
@@ -790,7 +790,7 @@ window.RAMSEY = {
   "start": 4,
   "current": 2.981863660380212,
   "current_text": "e^1.092548494 < 2.9818637",
-  "current_first": "2026-12-20",
+  "current_first": "2026-12-22",
   "current_by": "Xin",
   "current_short": "This project",
   "current_ours": true,
@@ -814,7 +814,7 @@ window.RAMSEY = {
    "title": "Diagonal: R(k,k) ≈ Cᵏ",
    "status": "Open: √2 ≤ C ≤ 2.9819",
    "met": false,
-   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 270\" role=\"img\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif\"><title>Diagonal: R(k,k) ≈ Cᵏ: red is the best upper bound over time, blue the best lower bound. Open: √2 ≤ C ≤ 2.9819.</title><defs><linearGradient id=\"gap-diagonal\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ff5a4e\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#4c8dff\" stop-opacity=\".22\"/></linearGradient></defs><rect x=\"128.9\" y=\"14\" width=\"102.6\" height=\"226\" fill=\"#ffffff\" fill-opacity=\".03\"/><line x1=\"40\" y1=\"230.0\" x2=\"382\" y2=\"230.0\" stroke=\"#232730\"/><text x=\"32\" y=\"234.0\" text-anchor=\"end\" fill=\"#6c727c\" font-size=\"12\">1</text><line x1=\"40\" y1=\"163.6\" x2=\"382\" y2=\"163.6\" stroke=\"#232730\"/><text x=\"32\" y=\"167.6\" text-anchor=\"end\" fill=\"#6c727c\" font-size=\"12\">2</text><line x1=\"40\" y1=\"97.1\" x2=\"382\" y2=\"97.1\" stroke=\"#232730\"/><text x=\"32\" y=\"101.1\" text-anchor=\"end\" fill=\"#6c727c\" font-size=\"12\">3</text><line x1=\"40\" y1=\"30.6\" x2=\"382\" y2=\"30.6\" stroke=\"#232730\"/><text x=\"32\" y=\"34.6\" text-anchor=\"end\" fill=\"#6c727c\" font-size=\"12\">4</text><line x1=\"40\" y1=\"240\" x2=\"382\" y2=\"240\" stroke=\"#3a3f4a\"/><line x1=\"61.4\" y1=\"240\" x2=\"61.4\" y2=\"244\" stroke=\"#3a3f4a\"/><text x=\"61.4\" y=\"258\" text-anchor=\"middle\" fill=\"#6c727c\" font-size=\"11.5\">1950</text><line x1=\"93.6\" y1=\"240\" x2=\"93.6\" y2=\"244\" stroke=\"#3a3f4a\"/><text x=\"93.6\" y=\"258\" text-anchor=\"middle\" fill=\"#6c727c\" font-size=\"11.5\">1980</text><line x1=\"128.9\" y1=\"240\" x2=\"128.9\" y2=\"244\" stroke=\"#3a3f4a\"/><text x=\"128.9\" y=\"258\" text-anchor=\"middle\" fill=\"#6c727c\" font-size=\"11.5\">2013</text><line x1=\"184.2\" y1=\"240\" x2=\"184.2\" y2=\"244\" stroke=\"#3a3f4a\"/><text x=\"184.2\" y=\"258\" text-anchor=\"middle\" fill=\"#6c727c\" font-size=\"11.5\">2020</text><line x1=\"231.5\" y1=\"240\" x2=\"231.5\" y2=\"244\" stroke=\"#3a3f4a\"/><text x=\"231.5\" y=\"258\" text-anchor=\"middle\" fill=\"#6c727c\" font-size=\"11.5\">2026</text><line x1=\"308.2\" y1=\"240\" x2=\"308.2\" y2=\"244\" stroke=\"#3a3f4a\"/><text x=\"308.2\" y=\"258\" text-anchor=\"middle\" fill=\"#6c727c\" font-size=\"11.5\">Jul</text><line x1=\"373.1\" y1=\"240\" x2=\"373.1\" y2=\"244\" stroke=\"#3a3f4a\"/><text x=\"373.1\" y=\"258\" text-anchor=\"middle\" fill=\"#6c727c\" font-size=\"11.5\">Dec</text><path d=\"M58.2,30.6 L209.4,30.6 L209.4,31.1 L339.6,31.1 L339.6,50.9 L353.2,50.9 L353.2,63.9 L379.0,63.9 L379.0,97.6 L380.7,97.6 L380.7,98.3 L381.2,98.3 L381.2,98.3 L382.0,98.3 L382.0,202.5 L58.2,202.5 Z\" fill=\"url(#gap-diagonal)\"/><path d=\"M45.4,230.0 L58.2,230.0 L58.2,202.5\" fill=\"none\" stroke=\"#4c8dff\" stroke-width=\"2\" stroke-dasharray=\"2 4\" stroke-linecap=\"round\"/><line x1=\"58.2\" y1=\"202.5\" x2=\"382.0\" y2=\"202.5\" stroke=\"#4c8dff\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><path d=\"M45.4,30.6 L209.4,30.6 L209.4,31.1 L339.6,31.1 L339.6,50.9 L353.2,50.9 L353.2,63.9 L379.0,63.9 L379.0,97.6 L380.7,97.6 L380.7,98.3 L381.2,98.3 L381.2,98.3 L382.0,98.3\" fill=\"none\" stroke=\"#ff5a4e\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><circle cx=\"45.4\" cy=\"30.6\" r=\"4.5\" fill=\"#ff5a4e\" stroke=\"#0f1115\" stroke-width=\"2.5\"><title>1935 · Erdős &amp; Szekeres · 4</title></circle><circle cx=\"209.4\" cy=\"31.1\" r=\"4.5\" fill=\"#ff5a4e\" stroke=\"#0f1115\" stroke-width=\"2.5\"><title>16 Mar 2023 · Campos, Griffiths, Morris &amp; Sahasrabudhe · 4 − 2⁻⁷</title></circle><path d=\"M339.6,45.3 L345.2,50.9 L339.6,56.5 L334.0,50.9 Z\" fill=\"#ff5a4e\" stroke=\"#0f1115\" stroke-width=\"2.5\"><title>13 Sep 2026 · Lu &amp; Wang · 3.69507</title></path><path d=\"M353.2,58.3 L358.8,63.9 L353.2,69.6 L347.6,63.9 Z\" fill=\"#ff5a4e\" stroke=\"#0f1115\" stroke-width=\"2.5\"><title>15 Oct 2026 · Zhao, Booth-Clibborn &amp; Schwahn · 3.4986238</title></path><path d=\"M379.0,92.0 L384.7,97.6 L379.0,103.2 L373.4,97.6 Z\" fill=\"#ff5a4e\" stroke=\"#0f1115\" stroke-width=\"2.5\"><title>15 Dec 2026 · Sukhatankar / Swarm Math · 2.9921</title></path><path d=\"M380.7,92.6 L386.4,98.3 L380.7,103.9 L375.1,98.3 Z\" fill=\"#ff5a4e\" stroke=\"#0f1115\" stroke-width=\"2.5\"><title>19 Dec 2026 · Grenfell · e^1.092746 &lt; 2.982453</title></path><path d=\"M381.2,92.7 L386.8,98.3 L381.2,103.9 L375.5,98.3 Z\" fill=\"#ff5a4e\" stroke=\"#0f1115\" stroke-width=\"2.5\"><title>20 Dec 2026 · Xin · e^1.092548494 &lt; 2.9818637</title></path><circle cx=\"381.2\" cy=\"98.3\" r=\"9.5\" fill=\"none\" stroke=\"#ffc857\" stroke-width=\"2\"/><circle cx=\"58.2\" cy=\"202.5\" r=\"4.5\" fill=\"#4c8dff\" stroke=\"#0f1115\" stroke-width=\"2.5\"><title>1947 · Erdős · √2</title></circle><text x=\"360\" y=\"118.3\" text-anchor=\"end\" fill=\"#eef0f3\" font-size=\"13\" font-weight=\"600\">2.9819</text><text x=\"380\" y=\"220.5\" text-anchor=\"end\" fill=\"#8fb6ff\" font-size=\"13\" font-weight=\"600\">√2</text></svg>"
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 270\" role=\"img\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif\"><title>Diagonal: R(k,k) ≈ Cᵏ: red is the best upper bound over time, blue the best lower bound. Open: √2 ≤ C ≤ 2.9819.</title><defs><linearGradient id=\"gap-diagonal\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ff5a4e\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#4c8dff\" stop-opacity=\".22\"/></linearGradient></defs><rect x=\"128.9\" y=\"14\" width=\"102.6\" height=\"226\" fill=\"#ffffff\" fill-opacity=\".03\"/><line x1=\"40\" y1=\"230.0\" x2=\"382\" y2=\"230.0\" stroke=\"#232730\"/><text x=\"32\" y=\"234.0\" text-anchor=\"end\" fill=\"#6c727c\" font-size=\"12\">1</text><line x1=\"40\" y1=\"163.6\" x2=\"382\" y2=\"163.6\" stroke=\"#232730\"/><text x=\"32\" y=\"167.6\" text-anchor=\"end\" fill=\"#6c727c\" font-size=\"12\">2</text><line x1=\"40\" y1=\"97.1\" x2=\"382\" y2=\"97.1\" stroke=\"#232730\"/><text x=\"32\" y=\"101.1\" text-anchor=\"end\" fill=\"#6c727c\" font-size=\"12\">3</text><line x1=\"40\" y1=\"30.6\" x2=\"382\" y2=\"30.6\" stroke=\"#232730\"/><text x=\"32\" y=\"34.6\" text-anchor=\"end\" fill=\"#6c727c\" font-size=\"12\">4</text><line x1=\"40\" y1=\"240\" x2=\"382\" y2=\"240\" stroke=\"#3a3f4a\"/><line x1=\"61.4\" y1=\"240\" x2=\"61.4\" y2=\"244\" stroke=\"#3a3f4a\"/><text x=\"61.4\" y=\"258\" text-anchor=\"middle\" fill=\"#6c727c\" font-size=\"11.5\">1950</text><line x1=\"93.6\" y1=\"240\" x2=\"93.6\" y2=\"244\" stroke=\"#3a3f4a\"/><text x=\"93.6\" y=\"258\" text-anchor=\"middle\" fill=\"#6c727c\" font-size=\"11.5\">1980</text><line x1=\"128.9\" y1=\"240\" x2=\"128.9\" y2=\"244\" stroke=\"#3a3f4a\"/><text x=\"128.9\" y=\"258\" text-anchor=\"middle\" fill=\"#6c727c\" font-size=\"11.5\">2013</text><line x1=\"184.2\" y1=\"240\" x2=\"184.2\" y2=\"244\" stroke=\"#3a3f4a\"/><text x=\"184.2\" y=\"258\" text-anchor=\"middle\" fill=\"#6c727c\" font-size=\"11.5\">2020</text><line x1=\"231.5\" y1=\"240\" x2=\"231.5\" y2=\"244\" stroke=\"#3a3f4a\"/><text x=\"231.5\" y=\"258\" text-anchor=\"middle\" fill=\"#6c727c\" font-size=\"11.5\">2026</text><line x1=\"308.2\" y1=\"240\" x2=\"308.2\" y2=\"244\" stroke=\"#3a3f4a\"/><text x=\"308.2\" y=\"258\" text-anchor=\"middle\" fill=\"#6c727c\" font-size=\"11.5\">Jul</text><line x1=\"373.1\" y1=\"240\" x2=\"373.1\" y2=\"244\" stroke=\"#3a3f4a\"/><text x=\"373.1\" y=\"258\" text-anchor=\"middle\" fill=\"#6c727c\" font-size=\"11.5\">Dec</text><path d=\"M58.2,30.6 L209.4,30.6 L209.4,31.1 L339.6,31.1 L339.6,50.9 L353.2,50.9 L353.2,63.9 L379.0,63.9 L379.0,97.6 L380.7,97.6 L380.7,98.3 L382.0,98.3 L382.0,98.3 L382.0,98.3 L382.0,202.5 L58.2,202.5 Z\" fill=\"url(#gap-diagonal)\"/><path d=\"M45.4,230.0 L58.2,230.0 L58.2,202.5\" fill=\"none\" stroke=\"#4c8dff\" stroke-width=\"2\" stroke-dasharray=\"2 4\" stroke-linecap=\"round\"/><line x1=\"58.2\" y1=\"202.5\" x2=\"382.0\" y2=\"202.5\" stroke=\"#4c8dff\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><path d=\"M45.4,30.6 L209.4,30.6 L209.4,31.1 L339.6,31.1 L339.6,50.9 L353.2,50.9 L353.2,63.9 L379.0,63.9 L379.0,97.6 L380.7,97.6 L380.7,98.3 L382.0,98.3 L382.0,98.3 L382.0,98.3\" fill=\"none\" stroke=\"#ff5a4e\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><circle cx=\"45.4\" cy=\"30.6\" r=\"4.5\" fill=\"#ff5a4e\" stroke=\"#0f1115\" stroke-width=\"2.5\"><title>1935 · Erdős &amp; Szekeres · 4</title></circle><circle cx=\"209.4\" cy=\"31.1\" r=\"4.5\" fill=\"#ff5a4e\" stroke=\"#0f1115\" stroke-width=\"2.5\"><title>16 Mar 2023 · Campos, Griffiths, Morris &amp; Sahasrabudhe · 4 − 2⁻⁷</title></circle><path d=\"M339.6,45.3 L345.2,50.9 L339.6,56.5 L334.0,50.9 Z\" fill=\"#ff5a4e\" stroke=\"#0f1115\" stroke-width=\"2.5\"><title>13 Sep 2026 · Lu &amp; Wang · 3.69507</title></path><path d=\"M353.2,58.3 L358.8,63.9 L353.2,69.6 L347.6,63.9 Z\" fill=\"#ff5a4e\" stroke=\"#0f1115\" stroke-width=\"2.5\"><title>15 Oct 2026 · Zhao, Booth-Clibborn &amp; Schwahn · 3.4986238</title></path><path d=\"M379.0,92.0 L384.7,97.6 L379.0,103.2 L373.4,97.6 Z\" fill=\"#ff5a4e\" stroke=\"#0f1115\" stroke-width=\"2.5\"><title>15 Dec 2026 · Sukhatankar / Swarm Math · 2.9921</title></path><path d=\"M380.7,92.6 L386.4,98.3 L380.7,103.9 L375.1,98.3 Z\" fill=\"#ff5a4e\" stroke=\"#0f1115\" stroke-width=\"2.5\"><title>19 Dec 2026 · Grenfell · e^1.092746 &lt; 2.982453</title></path><path d=\"M382.0,92.7 L387.6,98.3 L382.0,103.9 L376.4,98.3 Z\" fill=\"#ff5a4e\" stroke=\"#0f1115\" stroke-width=\"2.5\"><title>22 Dec 2026 · Xin · e^1.092548494 &lt; 2.9818637</title></path><circle cx=\"382.0\" cy=\"98.3\" r=\"9.5\" fill=\"none\" stroke=\"#ffc857\" stroke-width=\"2\"/><circle cx=\"58.2\" cy=\"202.5\" r=\"4.5\" fill=\"#4c8dff\" stroke=\"#0f1115\" stroke-width=\"2.5\"><title>1947 · Erdős · √2</title></circle><text x=\"360\" y=\"118.3\" text-anchor=\"end\" fill=\"#eef0f3\" font-size=\"13\" font-weight=\"600\">2.9819</text><text x=\"380\" y=\"220.5\" text-anchor=\"end\" fill=\"#8fb6ff\" font-size=\"13\" font-weight=\"600\">√2</text></svg>"
   },
   {
    "id": "r3t",
@@ -833,6 +833,23 @@ window.RAMSEY = {
  ],
  "ours": [
   {
+   "id": "xin-2981864",
+   "date": "2026-12-22",
+   "section": "diagonal",
+   "kind": "upper",
+   "claim": "C_R\\le\\exp(1.092548494432196)<2.9818636603802120",
+   "title": "A retuned pooled-price certificate for the diagonal Ramsey descent",
+   "url": "https://github.com/jackal092927/diagonal-ramsey-upper-bound",
+   "note": "Refines the grid and the early offers of Grenfell's third revision and keeps its price table. The complete Lean link uses the standard axioms and eight native checks. No starting k is given.",
+   "publication": "Project",
+   "conditional": false,
+   "lean": {
+    "status": "Standard + 8 native checks",
+    "url": "https://github.com/jackal092927/diagonal-ramsey-upper-bound/blob/6fa39aeb631669a65641da598b35d0e92e7377bf/lean/FinalBound.lean",
+    "declaration": "Tuned.final_bound"
+   }
+  },
+  {
    "id": "xin-lower",
    "date": "2026-12-22",
    "section": "diagonal",
@@ -847,23 +864,6 @@ window.RAMSEY = {
     "status": "Standard axioms",
     "url": "https://github.com/jackal092927/diagonal-ramsey-lower-bound/blob/91eeeb101b6b82967157bcff8e87a8c022c212d3/Round2/Ramsey.lean",
     "declaration": "Round2.diagonal_ramsey_fixed"
-   }
-  },
-  {
-   "id": "xin-2981864",
-   "date": "2026-12-20",
-   "section": "diagonal",
-   "kind": "upper",
-   "claim": "C_R\\le\\exp(1.092548494432196)<2.9818636603802120",
-   "title": "A retuned pooled-price certificate for the diagonal Ramsey descent",
-   "url": "https://github.com/jackal092927/diagonal-ramsey-upper-bound",
-   "note": "Refines the grid and the early offers of Grenfell's third revision and keeps its price table. The complete Lean link uses the standard axioms and eight native checks. No starting k is given.",
-   "publication": "Project",
-   "conditional": false,
-   "lean": {
-    "status": "Standard + 8 native checks",
-    "url": "https://github.com/jackal092927/diagonal-ramsey-upper-bound/blob/6fa39aeb631669a65641da598b35d0e92e7377bf/lean/FinalBound.lean",
-    "declaration": "Tuned.final_bound"
    }
   },
   {

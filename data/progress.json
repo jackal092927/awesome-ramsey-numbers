@@ -25,7 +25,7 @@
         {"ref": "tiruviluamala", "first": "2026-12-18", "value": 3.420378686212919, "text": "3.420378687", "short": "Tiruviluamala", "dating": "Repository created on 18 December. Version 1 gave 3.421156003 on 17 December."},
         {"ref": "du", "first": "2026-12-18", "value": 3.41783, "text": "3.41783", "short": "Du", "dating": "Repository created at 10:06 UTC on 18 December. Its commits carry 17 December dates."},
         {"ref": "pooled", "first": "2026-12-19", "value": 2.982452653218337, "text": "e^1.092746 < 2.982453", "tex": "e^{1.092746}<2.982453", "short": "Grenfell", "dating": "Preprint v1 and v3 appeared the same day. The catalogue cites v3."},
-        {"ref": "xin-2981864", "first": "2026-12-20", "value": 2.981863660380212, "text": "e^1.092548494 < 2.9818637", "tex": "e^{1.092548494432196}<2.9818636603802120", "short": "This project", "dating": "The complete Lean check finished on 20 December 2026. It becomes public with this repository."}
+        {"ref": "xin-2981864", "first": "2026-12-22", "value": 2.981863660380212, "text": "e^1.092548494 < 2.9818637", "tex": "e^{1.092548494432196}<2.9818636603802120", "short": "This project", "dating": "The complete Lean check finished on 20 December 2026. The proof and the paper were published on 22 December."}
       ]
     },
     {

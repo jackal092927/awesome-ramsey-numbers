@@ -35,7 +35,7 @@ First public | Upper bound on $C$ | Drop | Result | Evidence
 15 Oct 2026 | $3.4986238$ | −0.1964 | [Zhao, Booth-Clibborn & Schwahn](https://williamboothclibborn.com/blog/diagonal-ramsey/) | Project · [Lean](https://github.com/w2ll2am/diagonal-ramsey/blob/c2875f33a9d5c89f71c68f51b5767550570b5603/SharpBound.lean)
 15 Dec 2026 | $2.9921$ | −0.5065 | [Sukhatankar / Swarm Math](https://github.com/wamlat/swarm-math/tree/f1ae579423838533405f9c3c84d616667760427a/diagonal-ramsey-2.9921) | Project · [Lean](https://github.com/wamlat/swarm-math/blob/f1ae579423838533405f9c3c84d616667760427a/diagonal-ramsey-2.9921/RamseyLean/Subthree/RamseyBound.lean)
 19 Dec 2026 | $e^{1.092746}<2.982453$ | −0.0096 | [Grenfell](https://hexagonmath.org/pdf/2612.04268v3) | Preprint · [Lean](https://github.com/macklpgr/ramsey-pooled-prices/blob/7d6658d7ac5511deeae0b3347d764a5555c1f050/revision3/Window/Final.lean)
-20 Dec 2026 | $e^{1.092548494432196}<2.9818636603802120$ | −0.0006 | [Xin](https://github.com/jackal092927/diagonal-ramsey-upper-bound) · this project | Project · [Lean](https://github.com/jackal092927/diagonal-ramsey-upper-bound/blob/6fa39aeb631669a65641da598b35d0e92e7377bf/lean/FinalBound.lean)
+22 Dec 2026 | $e^{1.092548494432196}<2.9818636603802120$ | −0.0006 | [Xin](https://github.com/jackal092927/diagonal-ramsey-upper-bound) · this project | Project · [Lean](https://github.com/jackal092927/diagonal-ramsey-upper-bound/blob/6fa39aeb631669a65641da598b35d0e92e7377bf/lean/FinalBound.lean)
 
 Not records when they appeared: [Tanaka](https://hexagonmath.org/pdf/2612.02856v1) 3.115 (16 Dec 2026) · [Grenfell](https://hexagonmath.org/pdf/2612.03629v1) 3.105 (17 Dec 2026) · [Du](https://github.com/math-optimization-problems/c17a-diagonal-ramsey/tree/5f66d3c0025ade6c53795210d15fe1a24ca35511/upper-bound-lean) 3.418 (18 Dec 2026).
 
@@ -75,8 +75,8 @@ The maintainers' own results are listed with the same evidence labels as everyon
 
 Date | Result | Status | Source
 --- | --- | --- | ---
+22 Dec 2026 | $C_R\le\exp(1.092548494432196)<2.9818636603802120$ | [Lean](https://github.com/jackal092927/diagonal-ramsey-upper-bound/blob/6fa39aeb631669a65641da598b35d0e92e7377bf/lean/FinalBound.lean), standard + 8 native checks | [A retuned pooled-price certificate for the diagonal Ramsey descent](https://github.com/jackal092927/diagonal-ramsey-upper-bound)
 22 Dec 2026 | $R(k,k)>\tfrac{\sqrt2}{e}2^{k/2}\big(k+\tfrac12\log k+\tfrac12\log(2\pi)-2+\log\tfrac{17}{40}\big)$ | [Lean](https://github.com/jackal092927/diagonal-ramsey-lower-bound/blob/91eeeb101b6b82967157bcff8e87a8c022c212d3/Round2/Ramsey.lean), standard axioms | [A constant-term improvement of the diagonal Ramsey lower bound, verified in Lean 4](https://github.com/jackal092927/diagonal-ramsey-lower-bound)
-20 Dec 2026 | $C_R\le\exp(1.092548494432196)<2.9818636603802120$ | [Lean](https://github.com/jackal092927/diagonal-ramsey-upper-bound/blob/6fa39aeb631669a65641da598b35d0e92e7377bf/lean/FinalBound.lean), standard + 8 native checks | [A retuned pooled-price certificate for the diagonal Ramsey descent](https://github.com/jackal092927/diagonal-ramsey-upper-bound)
 5 Sep 2026 | $O(2^K K\log(K/\eta))$ | Preprint | [Quantum Query Algorithms for the Constructive Diagonal Ramsey Theorem](https://arxiv.org/abs/2609.05812)
 30 Aug 2026 | $R(k,k)\le 3.780685290^{k+o(k)}$ | Conditional | [A Computer-Assisted Retained-Spine Bound for Diagonal Ramsey Numbers](https://github.com/jackal092927/ramsey-bounds-reproducible)
 30 Aug 2026 | $\liminf_{\ell\to\infty}\tfrac1\ell\log R(\ell,\lfloor C\ell\rfloor)\ge\cdots+\widehat H_*(C),\ \widehat H_*(C)=\tfrac{1+o(1)}{64\log C}$ | Conditional | [Controlled Residuals in Gaussian Ramsey Constructions](https://github.com/jackal092927/ramsey-bounds-reproducible)
