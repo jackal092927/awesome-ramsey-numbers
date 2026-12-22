@@ -38,6 +38,9 @@ MEET = [
     {"id": "r4t", "upper": "r4t-upper", "lower": "r4t-lower", "title": "R(4,t) ≈ t³/(log t)ᵃ",
      "axis": "a", "domain": (4.45, 1.55), "ticks": [(2, "2"), (3, "3"), (4, "4")]},
 ]
+# The main tables and charts list a diagonal result only once it is refereed or has a pinned Lean proof.
+# Other claims are listed under the README tables until one of the two happens.
+CHECKED_ONLY = {"diagonal-upper", "diagonal-lower"}
 PUB = {"preprint": "Preprint", "project": "Project", "journal": "Journal", "database": "Graph database"}
 TRUST = {"standard": "Standard axioms", "native (8)": "Standard + 8 native checks", "unspecified": "Unclassified"}
 RED, BLUE, OURS, BG = "#ff5a4e", "#4c8dff", "#ffc857", "#0f1115"
@@ -72,7 +75,7 @@ def validate(progress, results, lean):
         section, kind = SERIES_KIND[s["id"]]
         check(s["better"] in ("lower", "higher"), s["id"])
         sign = 1 if s["better"] == "lower" else -1
-        best, points, last = None, [], None
+        best, points, pending, last = None, [], [], None
         for p in s["points"]:
             ref = p["ref"]
             check(ref in rows, f"{s['id']}: unknown result {ref}")
@@ -89,6 +92,12 @@ def validate(progress, results, lean):
             for field in ("text", "short"):
                 check(isinstance(p[field], str) and p[field].strip(), f"{ref}: {field}")
             last = first
+            r = rows[ref]
+            if s["id"] in CHECKED_ONLY and r["publication"] != "journal" and ref not in pins:
+                pending.append({"id": ref, "first": p["first"], "value": p["value"], "text": p["text"],
+                                "short": p["short"], "authors": r["authors"], "url": r["url"],
+                                "publication": PUB[r["publication"]], "conditional": r.get("status") == "conditional"})
+                continue
             # A bound with an o(1) in the exponent loses a tie against the exact bound.
             # A conditional result is shown but never counted as a record.
             conditional = r.get("status") == "conditional"
@@ -113,7 +122,7 @@ def validate(progress, results, lean):
                 item["lean"] = {"declaration": q["declaration"], "trust": TRUST[q["trust"]], "review": q["status"],
                                 "url": r["url"], "pending": True}
             points.append(item)
-        out.append({"id": s["id"], "title": s["title"], "better": s["better"], "points": points})
+        out.append({"id": s["id"], "title": s["title"], "better": s["better"], "points": points, "pending": pending})
     return {"updated": progress["updated"], "series": out}
 
 
@@ -276,8 +285,7 @@ class Labels:
             out.append(f'<text x="{tx:.1f}" y="{base:.1f}" text-anchor="{anchor}" class="{cls}" '
                        f'style="font-size:{s}px">{esc(t)}</text>')
             base += 5
-        return "".join(out).join(out)
-        return ""
+        return "".join(out)
 
 
 # ---------------------------------------------------------------- hero chart
@@ -630,16 +638,28 @@ def readme_block(data):
     if cond:
         lines += ["", "Conditional, not counted: " + " · ".join(
             f'[{p["short"]}]({p["url"]}) {p["text"]} ({fmt_day(p["first"])}). {p["note"]}' for p in cond)]
+    lines += pending_line(data, "diagonal-upper")
     lines += ["", "The lower bound has a much shorter history. Its base has not moved since 1947.", "",
               "First public | Lower bound on $C$ | What changed | Result | Evidence", "--- | --- | --- | --- | ---"]
     for p in lo:
         lines.append(f'{fmt_day(p["first"])} | $\\sqrt2$ | {p["gain"]} | [{p["authors"]}]({p["url"]}) | {p["publication"]}')
+    lines += pending_line(data, "diagonal-lower")
     lines += ["", f'The current record ${up[-1]["tex"] if up[-1]["record"] else st["current_text"]}$ gives '
               f'$R(k,k)\\le 2^{{({up4(st["exponent"])}+o(1))k}}$. '
               f'It has closed {math.floor(st["gap_closed"] * 100)}% of the distance from 4 down to the lower bound $\\sqrt2$. '
               "Dates mark first public appearance. They may be earlier than the cited version. "
               "[progress.json](data/progress.json) records the source of each date."]
     return "\n".join(lines)
+
+
+def pending_line(data, sid):
+    """Claims that are neither refereed nor checked in Lean. Listed here, never charted."""
+    rest = next(s for s in data["series"] if s["id"] == sid)["pending"]
+    if not rest:
+        return []
+    return ["", "Not yet refereed or checked in Lean, so not in the table or the charts: " + " · ".join(
+        f'[{p["short"]}]({p["url"]}) {p["text"]} ({fmt_day(p["first"])}, {p["publication"].lower()}'
+        + (", conditional" if p["conditional"] else "") + ")" for p in rest) + "."]
 
 
 def meet_block(data):
@@ -650,7 +670,7 @@ def meet_block(data):
     latest = series(data, "diagonal-lower")[-1]
     lines.append(f'- **Diagonal.** $\\sqrt2\\le C\\le {up4(d["upper"]["value"])}$. Every lower-bound improvement since '
                  f'1947 changed only the factor in front of $2^{{k/2}}$, most recently [{latest["authors"]}]({latest["url"]}) '
-                 f'in {day(latest["first"]).strftime("%B %Y")}.')
+                 f'in {latest["first"] if "-" not in latest["first"] else day(latest["first"]).strftime("%B %Y")}.')
     lines.append(f'- **$R(3,t)$.** $({r3["lower"]["tex"]}+o(1))\\,t^2/\\log t\\le R(3,t)\\le({r3["upper"]["tex"]}+o(1))\\,t^2/\\log t$. '
                  f'The lower constant has doubled since 2013. Shearer\'s upper constant has stood since 1983.')
     met = r4["met_at"]
@@ -665,8 +685,10 @@ def ours_block(data):
     rows.sort(key=lambda r: r["date"], reverse=True)
     lines = ["<!-- Generated by scripts/progress.py from data/results.json -->", "",
              "Date | Result | Status | Source", "--- | --- | --- | ---"]
+    pins = {q["id"]: q for q in read("data/lean.json")}
     for r in rows:
-        status = ("Lean-checked, release pending" if "lean" in r else
+        status = (f'[Lean]({pin_url(pins[r["id"]])}), {TRUST[pins[r["id"]]["trust"]].lower()}' if r["id"] in pins else
+                  "Lean-checked, release pending" if "lean" in r else
                   "Conditional" if r.get("status") == "conditional" else PUB[r["publication"]])
         lines.append(f'{fmt_day(r["date"])} | ${r["claim"]}$ | {status} | [{r["title"]}]({r["url"]})')
     return "\n".join(lines)
@@ -731,13 +753,26 @@ def finite():
     return out
 
 
+def pin_url(q):
+    return "https://github.com/{}/blob/{}/{}".format(q["repository"], q["commit"], q["path"])
+
+
+def ours_lean(r, pins):
+    """A pinned Lean proof, an unpublished one, or none."""
+    if r["id"] in pins:
+        q = pins[r["id"]]
+        return {"status": TRUST[q["trust"]], "url": pin_url(q), "declaration": q["declaration"]}
+    return r.get("lean")
+
+
 def ours():
     """This project's own results for the website."""
     out = []
+    pins = {q["id"]: q for q in read("data/lean.json")}
     for r in sorted((r for r in read("data/results.json") if r.get("ours")), key=lambda r: r["date"], reverse=True):
         out.append({"id": r["id"], "date": r["date"], "section": r["section"], "kind": r["kind"], "claim": r["claim"],
                     "title": r["title"], "url": r["url"], "note": r["note"], "publication": PUB[r["publication"]],
-                    "conditional": r.get("status") == "conditional", "lean": r.get("lean")})
+                    "conditional": r.get("status") == "conditional", "lean": ours_lean(r, pins)})
     return out
 
 

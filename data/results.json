@@ -227,16 +227,11 @@
     "date": "2026-12-20",
     "authors": "Xin",
     "title": "A retuned pooled-price certificate for the diagonal Ramsey descent",
-    "url": "https://github.com/jackal092927/awesome-ramsey-numbers/blob/main/ours/README.md",
+    "url": "https://github.com/jackal092927/diagonal-ramsey-upper-bound",
     "publication": "project",
     "claim": "C_R\\le\\exp(1.092548494432196)<2.9818636603802120",
     "note": "Refines the grid and the early offers of Grenfell's third revision and keeps its price table. The complete Lean link uses the standard axioms and eight native checks. No starting k is given.",
-    "ours": true,
-    "lean": {
-      "declaration": "Tuned.final_bound",
-      "trust": "native (8)",
-      "status": "release pending"
-    }
+    "ours": true
   },
   {
     "id": "erdos",

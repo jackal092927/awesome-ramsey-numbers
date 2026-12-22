@@ -123,5 +123,16 @@
     "trust": "standard",
     "review": "author report",
     "replayed": false
+  },
+  {
+    "id": "xin-2981864",
+    "repository": "jackal092927/diagonal-ramsey-upper-bound",
+    "commit": "6fa39aeb631669a65641da598b35d0e92e7377bf",
+    "path": "lean/FinalBound.lean",
+    "declaration": "Tuned.final_bound",
+    "trust": "native (8)",
+    "review": "audit output inspected",
+    "audit": "audit/first-build/statement.log",
+    "replayed": false
   }
 ]

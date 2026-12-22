@@ -22,8 +22,9 @@ $R(3,4)=9$ | [`ramsey_3_4`](https://github.com/mayankkejriwal/small-ramsey-lean/
 $R(3,5)=14$ | [`ramsey_3_5`](https://github.com/mayankkejriwal/small-ramsey-lean/blob/8b95565298eb8dc503310ae7ba4ee92bc1373f85/SmallRamsey/RamseyTable.lean) | Standard axioms | [author report](https://github.com/mayankkejriwal/small-ramsey-lean/tree/8b95565298eb8dc503310ae7ba4ee92bc1373f85)
 $R(3,6)=18$ | [`ramsey_3_6`](https://github.com/mayankkejriwal/small-ramsey-lean/blob/8b95565298eb8dc503310ae7ba4ee92bc1373f85/SmallRamsey/RamseyR36.lean) | Standard axioms | [author report](https://github.com/mayankkejriwal/small-ramsey-lean/tree/8b95565298eb8dc503310ae7ba4ee92bc1373f85)
 $R(4,4)=18$ | [`ramsey_4_4`](https://github.com/mayankkejriwal/small-ramsey-lean/blob/8b95565298eb8dc503310ae7ba4ee92bc1373f85/SmallRamsey/RamseySmall.lean) | Standard axioms | [author report](https://github.com/mayankkejriwal/small-ramsey-lean/tree/8b95565298eb8dc503310ae7ba4ee92bc1373f85)
+$C_R\le\exp(1.092548494432196)<2.9818636603802120$ | [`Tuned.final_bound`](https://github.com/jackal092927/diagonal-ramsey-upper-bound/blob/6fa39aeb631669a65641da598b35d0e92e7377bf/lean/FinalBound.lean) | Standard + 8 native checks | [audit output inspected](https://github.com/jackal092927/diagonal-ramsey-upper-bound/blob/6fa39aeb631669a65641da598b35d0e92e7377bf/audit/first-build/statement.log)
 
-This project's own declaration `Tuned.final_bound` gives $C_R<2.9818636603802120$. It was compiled from source with Lean 4.35.0 on the project's server, and the complete link reports the standard axioms and eight native checks. Its sources are not yet public, so it has no pin above. See [this project's results](../ours/README.md).
+This project's own declaration `Tuned.final_bound` gives $C_R<2.9818636603802120$. Its repository rebuilds it, together with the Swarm Math and Grenfell modules it imports, from the pinned upstream commits. That is the maintainers' own build of their own result, so it is not marked as replayed. See [this project's results](../ours/README.md).
 
 ## How the proofs are related
 

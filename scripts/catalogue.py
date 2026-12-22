@@ -163,7 +163,7 @@ def pages(rows, lean, runs):
     for key, p in lean.items():
         review = f'[{p["review"]}]({link(p,"audit")})' if "audit" in p else f'[{p["review"]}](https://github.com/{p["repository"]}/tree/{p["commit"]})'
         lines.append(f'${rows[key]["claim"]}$ | [`{p["declaration"]}`]({link(p)}) | {TRUST[p["trust"]]} | {review}')
-    lines += ["", "This project's own declaration `Tuned.final_bound` gives $C_R<2.9818636603802120$. It was compiled from source with Lean 4.35.0 on the project's server, and the complete link reports the standard axioms and eight native checks. Its sources are not yet public, so it has no pin above. See [this project's results](../ours/README.md).",
+    lines += ["", "This project's own declaration `Tuned.final_bound` gives $C_R<2.9818636603802120$. Its repository rebuilds it, together with the Swarm Math and Grenfell modules it imports, from the pinned upstream commits. That is the maintainers' own build of their own result, so it is not marked as replayed. See [this project's results](../ours/README.md).",
               "", "## How the proofs are related", "",
               "- Lu and Wang study descent with a retained set. Their method-specific lower certificate concerns the proof system.",
               "- Tanaka’s simultaneous neighbourhoods feed into Grenfell’s row bound. Grenfell’s pooled-prices proof instead imports Swarm Math. These have different upstream dependencies.", "",
