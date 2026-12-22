@@ -328,6 +328,17 @@ window.RAMSEY = {
      "conditional": true
     },
     {
+     "id": "sonny",
+     "first": "2026-11-30",
+     "value": 3.7707557191272625,
+     "text": "3.770755720",
+     "short": "Sonny",
+     "authors": "Sonny",
+     "url": "https://doi.org/10.5281/zenodo.24691384",
+     "publication": "Preprint",
+     "conditional": false
+    },
+    {
      "id": "cfw",
      "first": "2026-12-03",
      "value": 3.4451,
@@ -336,6 +347,17 @@ window.RAMSEY = {
      "authors": "Chen, Fan & Wang",
      "url": "https://arxiv.org/abs/2612.04894v1",
      "publication": "Preprint",
+     "conditional": false
+    },
+    {
+     "id": "iqbal",
+     "first": "2026-12-12",
+     "value": 3.7589,
+     "text": "3.7589",
+     "short": "Iqbal",
+     "authors": "Iqbal",
+     "url": "https://github.com/abdulrahimiqbal/verified-world-records/tree/a695c319b510efe2c93ae01a31a8d2c41b2223ea/examples/ramsey_17a_asymmetric",
+     "publication": "Project",
      "conditional": false
     },
     {
