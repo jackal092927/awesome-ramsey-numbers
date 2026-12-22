@@ -8,7 +8,7 @@
 
 <!-- badges:start -->
 ![record: C ≤ 2.9819](https://img.shields.io/badge/record-C%20%E2%89%A4%202.9819-ff5a4e?style=for-the-badge&labelColor=1b1e24)
-![results tracked: 57](https://img.shields.io/badge/results%20tracked-57-4c8dff?style=for-the-badge&labelColor=1b1e24)
+![results tracked: 59](https://img.shields.io/badge/results%20tracked-59-4c8dff?style=for-the-badge&labelColor=1b1e24)
 ![Lean pins: 13](https://img.shields.io/badge/Lean%20pins-13-4c8dff?style=for-the-badge&labelColor=1b1e24)
 ![graph replays: 5](https://img.shields.io/badge/graph%20replays-5-4c8dff?style=for-the-badge&labelColor=1b1e24)
 ![updated: 2026-12-21](https://img.shields.io/badge/updated-2026--12--21-3a3f4a?style=for-the-badge&labelColor=1b1e24)
@@ -39,7 +39,7 @@ First public | Upper bound on $C$ | Drop | Result | Evidence
 
 Not records when they appeared: [Tanaka](https://hexagonmath.org/pdf/2612.02856v1) 3.115 (16 Dec 2026) · [Grenfell](https://hexagonmath.org/pdf/2612.03629v1) 3.105 (17 Dec 2026) · [Du](https://github.com/math-optimization-problems/c17a-diagonal-ramsey/tree/5f66d3c0025ade6c53795210d15fe1a24ca35511/upper-bound-lean) 3.418 (18 Dec 2026).
 
-Not yet refereed or checked in Lean, so not in the table or the charts: [Gupta et al.](https://arxiv.org/abs/2407.19026v2) 3.8 (26 Jul 2024, preprint) · [This project](https://github.com/jackal092927/ramsey-bounds-reproducible) 3.780685290 (30 Aug 2026, project, conditional) · [Chen, Fan & Wang](https://arxiv.org/abs/2612.04894v1) 3.4451 (3 Dec 2026, preprint) · [Kim & Liu](https://arxiv.org/abs/2612.22375v1) 3.546 (14 Dec 2026, preprint) · [Gu](https://aixiv.online/abs/2612.04790) 3.4271 (15 Dec 2026, preprint) · [Wright](https://github.com/d3lefts/d3lefts/tree/92fdb3f0766bfac557cb583f8125dd9181d4cc04/research/optimization-constants/2026-12-16/17a) 3.424434455 (16 Dec 2026, project) · [Tiruviluamala](https://github.com/theslyprofessor/opt-certs-2026-12/tree/059163751e408b5b9ebebb0ce750ddda023480d0/C_17a_v2) 3.420378687 (18 Dec 2026, project).
+Not yet refereed or checked in Lean, so not in the table or the charts: [Gupta et al.](https://arxiv.org/abs/2407.19026v2) 3.8 (26 Jul 2024, preprint) · [This project](https://github.com/jackal092927/ramsey-bounds-reproducible) 3.780685290 (30 Aug 2026, project, conditional) · [Sonny](https://doi.org/10.5281/zenodo.24691384) 3.770755720 (30 Nov 2026, preprint) · [Chen, Fan & Wang](https://arxiv.org/abs/2612.04894v1) 3.4451 (3 Dec 2026, preprint) · [Iqbal](https://github.com/abdulrahimiqbal/verified-world-records/tree/a695c319b510efe2c93ae01a31a8d2c41b2223ea/examples/ramsey_17a_asymmetric) 3.7589 (12 Dec 2026, project) · [Kim & Liu](https://arxiv.org/abs/2612.22375v1) 3.546 (14 Dec 2026, preprint) · [Gu](https://aixiv.online/abs/2612.04790) 3.4271 (15 Dec 2026, preprint) · [Wright](https://github.com/d3lefts/d3lefts/tree/92fdb3f0766bfac557cb583f8125dd9181d4cc04/research/optimization-constants/2026-12-16/17a) 3.424434455 (16 Dec 2026, project) · [Tiruviluamala](https://github.com/theslyprofessor/opt-certs-2026-12/tree/059163751e408b5b9ebebb0ce750ddda023480d0/C_17a_v2) 3.420378687 (18 Dec 2026, project).
 
 The lower bound has a much shorter history. Its base has not moved since 1947.
 
