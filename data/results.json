@@ -296,6 +296,19 @@
     "also": "https://zenodo.org/records/25225278"
   },
   {
+    "id": "xin-lower",
+    "section": "diagonal",
+    "kind": "lower",
+    "date": "2026-12-22",
+    "authors": "Xin",
+    "title": "A constant-term improvement of the diagonal Ramsey lower bound, verified in Lean 4",
+    "url": "https://github.com/jackal092927/diagonal-ramsey-lower-bound",
+    "publication": "project",
+    "claim": "R(k,k)>\\tfrac{\\sqrt2}{e}2^{k/2}\\big(k+\\tfrac12\\log k+\\tfrac12\\log(2\\pi)-2+\\log\\tfrac{17}{40}\\big)",
+    "note": "Raises the additive constant of Gu's preprint by $1+\\log\\xi\\approx0.148$ in the liminf, where $\\xi\\approx0.42662$. Builds on Gu's recolouring argument. The Lean proof uses only the standard axioms. The base and the coefficient of $\\log k$ are unchanged.",
+    "ours": true
+  },
+  {
     "id": "aks",
     "section": "off-diagonal",
     "kind": "upper",

@@ -642,7 +642,9 @@ def readme_block(data):
     lines += ["", "The lower bound has a much shorter history. Its base has not moved since 1947.", "",
               "First public | Lower bound on $C$ | What changed | Result | Evidence", "--- | --- | --- | --- | ---"]
     for p in lo:
-        lines.append(f'{fmt_day(p["first"])} | $\\sqrt2$ | {p["gain"]} | [{p["authors"]}]({p["url"]}) | {p["publication"]}')
+        ev = p["publication"] + (f' · [Lean]({p["lean"]["url"]})' if p["lean"] else "")
+        who = f'[{p["authors"]}]({p["url"]})' + (" · this project" if p["ours"] else "")
+        lines.append(f'{fmt_day(p["first"])} | $\\sqrt2$ | {p["gain"]} | {who} | {ev}')
     lines += pending_line(data, "diagonal-lower")
     lines += ["", f'The current record ${up[-1]["tex"] if up[-1]["record"] else st["current_text"]}$ gives '
               f'$R(k,k)\\le 2^{{({up4(st["exponent"])}+o(1))k}}$. '
