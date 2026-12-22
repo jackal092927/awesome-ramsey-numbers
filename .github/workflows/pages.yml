@@ -1,11 +1,10 @@
 name: Website
-# Manual until launch, so that merging to main never publishes the site.
-# At launch, restore the push trigger below. docs/PUBLISHING.md lists the steps.
+# Deploys on every change to the site or its data on main, and on request.
 on:
   workflow_dispatch:
-  # push:
-  #   branches: [main]
-  #   paths: [site/**, assets/**, data/**, scripts/progress.py, .github/workflows/pages.yml]
+  push:
+    branches: [main]
+    paths: [site/**, assets/**, data/**, scripts/progress.py, .github/workflows/pages.yml]
 permissions:
   contents: read
   pages: write

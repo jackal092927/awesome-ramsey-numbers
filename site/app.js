@@ -269,9 +269,9 @@ const setView = (eras, gap) => {
   $("#v-linear").setAttribute("aria-pressed", !eras);
   $("#v-gap").setAttribute("aria-pressed", gap);
   $("#lg-low").hidden = !gap;
-  $("#axis-note").textContent = eras
+  $("#axis-note").textContent = "The chart shows results that are refereed or whose proof is checked in Lean. " + (eras
     ? "In the zoomed view each era gets a fixed share of the width. Dates mark the first public appearance of each bound. Hover or tap a point for its source."
-    : "Linear time: 88 flat years, then almost every step lands in the last few months. Hover or tap a point for its source.";
+    : "Linear time: 88 flat years, then almost every step lands in the last few months. Hover or tap a point for its source.");
   animateTo();
 };
 $("#v-eras").addEventListener("click", () => setView(true, view.gap));

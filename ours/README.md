@@ -6,6 +6,8 @@ The maintainers' own results appear in the index with the same labels as everyon
 
 ## A diagonal upper bound below 2.981864 · 20 December 2026
 
+[Repository](https://github.com/jackal092927/diagonal-ramsey-upper-bound) · [Paper (PDF)](https://github.com/jackal092927/diagonal-ramsey-upper-bound/blob/main/paper/main.pdf) · Cheng Xin. An arXiv version will follow.
+
 The Lean declaration `Tuned.final_bound` states
 
 $$
@@ -40,7 +42,7 @@ Earlier descent | 1.092548494432196 | 2.9818636603802120
 - **Replay.** `leanchecker` replayed the third revision, the new modules and the final theorem. The upstream modules, mathlib and the eight compiled evaluations were not replayed from an empty kernel.
 - **Arithmetic.** Python scripts recheck the finite certificate on their own, with exact fractions. They do not prove admissibility or the step from the certificate to Ramsey numbers. The Lean proof covers those steps.
 
-The Lean sources, the 2.3 MB numerical certificate and the build logs will be published when this repository is released. Until then this result is listed as a project result whose Lean proof is pending release, and it has no entry in [the Lean pins](../data/lean.json).
+The Lean sources, the certificate, its checkers and the build logs are in [diagonal-ramsey-upper-bound](https://github.com/jackal092927/diagonal-ramsey-upper-bound). That repository stores no upstream file. Its build script fetches Swarm Math and Grenfell's revision 3 at the pinned commits and checks them against their own manifests. It then regenerates the thirteen modules that adapt Grenfell's, from his files and our certificate, and checks each against the digest of the source compiled in the first build. The declaration is pinned in [the Lean pins](../data/lean.json).
 
 **Not claimed.** This is not a claim of priority or optimality. The certificate is not known to be optimal for the method.
 

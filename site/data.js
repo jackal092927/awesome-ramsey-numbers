@@ -80,52 +80,6 @@ window.RAMSEY = {
      "lean": null
     },
     {
-     "id": "gnnw",
-     "first": "2024-07-26",
-     "value": 3.8,
-     "text": "3.8",
-     "tex": "3.8",
-     "short": "Gupta et al.",
-     "gain": "",
-     "slack": false,
-     "record": true,
-     "conditional": false,
-     "ours": false,
-     "dating": "arXiv v1 already states 3.8^(k+o(k)). The catalogue cites v2.",
-     "authors": "Gupta, Ndiaye, Norin & Wei",
-     "title": "Optimizing the CGMS upper bound on Ramsey numbers",
-     "url": "https://arxiv.org/abs/2407.19026v2",
-     "also": "",
-     "cited": "2026-08-29",
-     "publication": "Preprint",
-     "claim": "R(k,k)\\le 3.8^{k+o(k)}",
-     "note": "Uses the rounded statement in the v2 abstract. Check the version before reusing any lemma.",
-     "lean": null
-    },
-    {
-     "id": "xin-retained",
-     "first": "2026-08-30",
-     "value": 3.78068529,
-     "text": "3.780685290",
-     "tex": "3.780685290",
-     "short": "This project",
-     "gain": "",
-     "slack": false,
-     "record": false,
-     "conditional": true,
-     "ours": true,
-     "dating": "Public repository created on 30 August 2026. Conditional on a pinned preprint, so it is not counted as a record.",
-     "authors": "Xin",
-     "title": "A Computer-Assisted Retained-Spine Bound for Diagonal Ramsey Numbers",
-     "url": "https://github.com/jackal092927/ramsey-bounds-reproducible",
-     "also": "",
-     "cited": "2026-08-30",
-     "publication": "Project",
-     "claim": "R(k,k)\\le 3.780685290^{k+o(k)}",
-     "note": "Conditional on three interfaces from Yang and Mao, arXiv 2608.01962v1. Interval arithmetic certifies the base. No starting k is given.",
-     "lean": null
-    },
-    {
      "id": "lu-wang",
      "first": "2026-09-13",
      "value": 3.69507,
@@ -180,75 +134,6 @@ window.RAMSEY = {
       "review": "audit script inspected",
       "url": "https://github.com/w2ll2am/diagonal-ramsey/blob/c2875f33a9d5c89f71c68f51b5767550570b5603/SharpBound.lean"
      }
-    },
-    {
-     "id": "cfw",
-     "first": "2026-12-03",
-     "value": 3.4451,
-     "text": "3.4451",
-     "tex": "3.4451",
-     "short": "Chen, Fan & Wang",
-     "gain": "",
-     "slack": false,
-     "record": true,
-     "conditional": false,
-     "ours": false,
-     "dating": "",
-     "authors": "Chen, Fan & Wang",
-     "title": "A new upper bound for diagonal Ramsey numbers",
-     "url": "https://arxiv.org/abs/2612.04894v1",
-     "also": "",
-     "cited": "2026-12-03",
-     "publication": "Preprint",
-     "claim": "R(k,k)\\le3.4451^k",
-     "note": "Computer-assisted estimates for a semi-random construction.",
-     "lean": null
-    },
-    {
-     "id": "kl",
-     "first": "2026-12-14",
-     "value": 3.546,
-     "text": "3.546",
-     "tex": "3.546",
-     "short": "Kim & Liu",
-     "gain": "",
-     "slack": false,
-     "record": false,
-     "conditional": false,
-     "ours": false,
-     "dating": "",
-     "authors": "Kim & Liu",
-     "title": "Reading books with weights improves Ramsey upper bounds",
-     "url": "https://arxiv.org/abs/2612.22375v1",
-     "also": "",
-     "cited": "2026-12-14",
-     "publication": "Preprint",
-     "claim": "R(k,k)\\le3.546^k",
-     "note": "A weighted book proof with hand-checkable parameters.",
-     "lean": null
-    },
-    {
-     "id": "gu-upper",
-     "first": "2026-12-15",
-     "value": 3.427085153177872,
-     "text": "3.4271",
-     "tex": "3.4271",
-     "short": "Gu",
-     "gain": "",
-     "slack": false,
-     "record": true,
-     "conditional": false,
-     "ours": false,
-     "dating": "Zenodo version 5, created at 01:19 UTC on 15 December, eight hours before the Swarm Math commit. Version 2 had given 3.44155 late on 14 December.",
-     "authors": "Gu",
-     "title": "Upper and lower bounds for diagonal Ramsey numbers",
-     "url": "https://aixiv.online/abs/2612.04790",
-     "also": "https://zenodo.org/records/25225278",
-     "cited": "2026-12-15",
-     "publication": "Preprint",
-     "claim": "R(k,k)\\le3.4271^k",
-     "note": "Raises one weight step by step in the two-set score of Chen, Fan and Wang. The exact base is $e^{1.231710090315862}=3.42708515\\ldots$. An exact-rational Python script checks the numerical part, and Kawane replayed it on 15 December, assuming the paper's analytic lemmas. The author's claim has not been independently checked.",
-     "lean": null
     },
     {
      "id": "subthree",
@@ -307,29 +192,6 @@ window.RAMSEY = {
      }
     },
     {
-     "id": "wright",
-     "first": "2026-12-16",
-     "value": 3.4244344542783334,
-     "text": "3.424434455",
-     "tex": "3.424434455",
-     "short": "Wright",
-     "gain": "",
-     "slack": false,
-     "record": false,
-     "conditional": false,
-     "ours": false,
-     "dating": "",
-     "authors": "Wright (NIGHTFALL)",
-     "title": "An off-diagonal refinement for the exponential growth of diagonal Ramsey numbers",
-     "url": "https://github.com/d3lefts/d3lefts/tree/92fdb3f0766bfac557cb583f8125dd9181d4cc04/research/optimization-constants/2026-12-16/17a",
-     "also": "",
-     "cited": "2026-12-16",
-     "publication": "Project",
-     "claim": "C_R<3.424434455",
-     "note": "Builds on Gu's lemmas and checker. The exponent is $1230936335241469/10^{15}$. The author describes the Python replay as machine verification by the author, not an outside replay.",
-     "lean": null
-    },
-    {
      "id": "row",
      "first": "2026-12-17",
      "value": 3.1049885226,
@@ -356,29 +218,6 @@ window.RAMSEY = {
       "review": "author report",
       "url": "https://github.com/macklpgr/ramsey-row-bounds/blob/aec1c320224a2c680c4e7888e0b5377e377dec1f/lean/Endpoint.lean"
      }
-    },
-    {
-     "id": "tiruviluamala",
-     "first": "2026-12-18",
-     "value": 3.420378686212919,
-     "text": "3.420378687",
-     "tex": "3.420378687",
-     "short": "Tiruviluamala",
-     "gain": "",
-     "slack": false,
-     "record": false,
-     "conditional": false,
-     "ours": false,
-     "dating": "Repository created on 18 December. Version 1 gave 3.421156003 on 17 December.",
-     "authors": "Tiruviluamala",
-     "title": "Exact rational/integer certificate for C_17a",
-     "url": "https://github.com/theslyprofessor/opt-certs-2026-12/tree/059163751e408b5b9ebebb0ce750ddda023480d0/C_17a_v2",
-     "also": "",
-     "cited": "2026-12-18",
-     "publication": "Project",
-     "claim": "C_R<3.420378687",
-     "note": "Uses only lemmas proved in Gu's fifth version. Improves the author's own $3.421156003$ of 17 December. An exact-rational Python certificate rejects eight negative controls. No Lean proof.",
-     "lean": null
     },
     {
      "id": "du",
@@ -451,7 +290,7 @@ window.RAMSEY = {
      "dating": "The complete Lean check finished on 20 December 2026. It becomes public with this repository.",
      "authors": "Xin",
      "title": "A retuned pooled-price certificate for the diagonal Ramsey descent",
-     "url": "https://github.com/jackal092927/awesome-ramsey-numbers/blob/main/ours/README.md",
+     "url": "https://github.com/jackal092927/diagonal-ramsey-upper-bound",
      "also": "",
      "cited": "2026-12-20",
      "publication": "Project",
@@ -460,10 +299,88 @@ window.RAMSEY = {
      "lean": {
       "declaration": "Tuned.final_bound",
       "trust": "Standard + 8 native checks",
-      "review": "release pending",
-      "url": "https://github.com/jackal092927/awesome-ramsey-numbers/blob/main/ours/README.md",
-      "pending": true
+      "review": "audit output inspected",
+      "url": "https://github.com/jackal092927/diagonal-ramsey-upper-bound/blob/6fa39aeb631669a65641da598b35d0e92e7377bf/lean/FinalBound.lean"
      }
+    }
+   ],
+   "pending": [
+    {
+     "id": "gnnw",
+     "first": "2024-07-26",
+     "value": 3.8,
+     "text": "3.8",
+     "short": "Gupta et al.",
+     "authors": "Gupta, Ndiaye, Norin & Wei",
+     "url": "https://arxiv.org/abs/2407.19026v2",
+     "publication": "Preprint",
+     "conditional": false
+    },
+    {
+     "id": "xin-retained",
+     "first": "2026-08-30",
+     "value": 3.78068529,
+     "text": "3.780685290",
+     "short": "This project",
+     "authors": "Xin",
+     "url": "https://github.com/jackal092927/ramsey-bounds-reproducible",
+     "publication": "Project",
+     "conditional": true
+    },
+    {
+     "id": "cfw",
+     "first": "2026-12-03",
+     "value": 3.4451,
+     "text": "3.4451",
+     "short": "Chen, Fan & Wang",
+     "authors": "Chen, Fan & Wang",
+     "url": "https://arxiv.org/abs/2612.04894v1",
+     "publication": "Preprint",
+     "conditional": false
+    },
+    {
+     "id": "kl",
+     "first": "2026-12-14",
+     "value": 3.546,
+     "text": "3.546",
+     "short": "Kim & Liu",
+     "authors": "Kim & Liu",
+     "url": "https://arxiv.org/abs/2612.22375v1",
+     "publication": "Preprint",
+     "conditional": false
+    },
+    {
+     "id": "gu-upper",
+     "first": "2026-12-15",
+     "value": 3.427085153177872,
+     "text": "3.4271",
+     "short": "Gu",
+     "authors": "Gu",
+     "url": "https://aixiv.online/abs/2612.04790",
+     "publication": "Preprint",
+     "conditional": false
+    },
+    {
+     "id": "wright",
+     "first": "2026-12-16",
+     "value": 3.4244344542783334,
+     "text": "3.424434455",
+     "short": "Wright",
+     "authors": "Wright (NIGHTFALL)",
+     "url": "https://github.com/d3lefts/d3lefts/tree/92fdb3f0766bfac557cb583f8125dd9181d4cc04/research/optimization-constants/2026-12-16/17a",
+     "publication": "Project",
+     "conditional": false
+    },
+    {
+     "id": "tiruviluamala",
+     "first": "2026-12-18",
+     "value": 3.420378686212919,
+     "text": "3.420378687",
+     "short": "Tiruviluamala",
+     "authors": "Tiruviluamala",
+     "url": "https://github.com/theslyprofessor/opt-certs-2026-12/tree/059163751e408b5b9ebebb0ce750ddda023480d0/C_17a_v2",
+     "publication": "Project",
+     "conditional": false
     }
    ]
   },
@@ -517,29 +434,19 @@ window.RAMSEY = {
      "claim": "R(k,k)\\ge(\\sqrt{2}/e+o(1))\\,k2^{k/2}",
      "note": "The local lemma doubles the leading factor. Both lower bounds have exponential base $\\sqrt{2}$.",
      "lean": null
-    },
+    }
+   ],
+   "pending": [
     {
      "id": "gu-lower",
      "first": "2026-12-15",
      "value": 1.4142135623730951,
      "text": "√2",
-     "tex": "√2",
      "short": "Gu",
-     "gain": "Lower-order terms sharpened",
-     "slack": false,
-     "record": false,
-     "conditional": false,
-     "ours": false,
-     "dating": "aiXiv v1. Sharpens the lower-order terms. The base is unchanged.",
      "authors": "Gu",
-     "title": "Upper and lower bounds for diagonal Ramsey numbers",
      "url": "https://aixiv.online/abs/2612.04790",
-     "also": "https://zenodo.org/records/25225278",
-     "cited": "2026-12-15",
      "publication": "Preprint",
-     "claim": "R(k,k)>\\tfrac{\\sqrt2}{e}2^{k/2}\\big(k+\\tfrac12\\log k+\\tfrac12\\log(2\\pi)-3-\\varepsilon\\big)",
-     "note": "Sharpens the lower-order terms of Spencer's bound by refining the hypergraph two-colouring criterion. The base stays $\\sqrt2$. The author's claim has not been independently checked.",
-     "lean": null
+     "conditional": false
     }
    ]
   },
@@ -640,7 +547,8 @@ window.RAMSEY = {
      "note": "Two-stage random construction. Version 1 appeared in 2025.",
      "lean": null
     }
-   ]
+   ],
+   "pending": []
   },
   {
    "id": "r3t-upper",
@@ -670,7 +578,8 @@ window.RAMSEY = {
      "note": "An independence estimate for triangle-free graphs gives this consequence.",
      "lean": null
     }
-   ]
+   ],
+   "pending": []
   },
   {
    "id": "r4t-lower",
@@ -792,7 +701,8 @@ window.RAMSEY = {
      "note": "Independent of Shangguan and posted about five hours later. The lower bound matches the 1980 upper bound up to a constant factor.",
      "lean": null
     }
-   ]
+   ],
+   "pending": []
   },
   {
    "id": "r4t-upper",
@@ -822,7 +732,8 @@ window.RAMSEY = {
      "note": "Fixed s at least 3. Compare the log power to the lower bounds below.",
      "lean": null
     }
-   ]
+   ],
+   "pending": []
   }
  ],
  "stats": {
@@ -837,12 +748,12 @@ window.RAMSEY = {
   "lower_first": "1947",
   "lower_by": "Erdős",
   "years_flat": 88,
-  "since_2023": 16,
-  "records_since_2023": 9,
-  "this_year": 14,
+  "since_2023": 9,
+  "records_since_2023": 6,
+  "this_year": 8,
   "year": "2026",
   "lean": 8,
-  "results": 17,
+  "results": 10,
   "exponent": 1.5762142948480324,
   "gap_closed": 0.3937433984510254,
   "drop": 0.254534084904947
@@ -853,7 +764,7 @@ window.RAMSEY = {
    "title": "Diagonal: R(k,k) ≈ Cᵏ",
    "status": "Open: √2 ≤ C ≤ 2.9819",
    "met": false,
-   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 270\" role=\"img\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif\"><title>Diagonal: R(k,k) ≈ Cᵏ: red is the best upper bound over time, blue the best lower bound. Open: √2 ≤ C ≤ 2.9819.</title><defs><linearGradient id=\"gap-diagonal\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ff5a4e\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#4c8dff\" stop-opacity=\".22\"/></linearGradient></defs><rect x=\"128.9\" y=\"14\" width=\"102.6\" height=\"226\" fill=\"#ffffff\" fill-opacity=\".03\"/><line x1=\"40\" y1=\"230.0\" x2=\"382\" y2=\"230.0\" stroke=\"#232730\"/><text x=\"32\" y=\"234.0\" text-anchor=\"end\" fill=\"#6c727c\" font-size=\"12\">1</text><line x1=\"40\" y1=\"163.6\" x2=\"382\" y2=\"163.6\" stroke=\"#232730\"/><text x=\"32\" y=\"167.6\" text-anchor=\"end\" fill=\"#6c727c\" font-size=\"12\">2</text><line x1=\"40\" y1=\"97.1\" x2=\"382\" y2=\"97.1\" stroke=\"#232730\"/><text x=\"32\" y=\"101.1\" text-anchor=\"end\" fill=\"#6c727c\" font-size=\"12\">3</text><line x1=\"40\" y1=\"30.6\" x2=\"382\" y2=\"30.6\" stroke=\"#232730\"/><text x=\"32\" y=\"34.6\" text-anchor=\"end\" fill=\"#6c727c\" font-size=\"12\">4</text><line x1=\"40\" y1=\"240\" x2=\"382\" y2=\"240\" stroke=\"#3a3f4a\"/><line x1=\"61.4\" y1=\"240\" x2=\"61.4\" y2=\"244\" stroke=\"#3a3f4a\"/><text x=\"61.4\" y=\"258\" text-anchor=\"middle\" fill=\"#6c727c\" font-size=\"11.5\">1950</text><line x1=\"93.6\" y1=\"240\" x2=\"93.6\" y2=\"244\" stroke=\"#3a3f4a\"/><text x=\"93.6\" y=\"258\" text-anchor=\"middle\" fill=\"#6c727c\" font-size=\"11.5\">1980</text><line x1=\"128.9\" y1=\"240\" x2=\"128.9\" y2=\"244\" stroke=\"#3a3f4a\"/><text x=\"128.9\" y=\"258\" text-anchor=\"middle\" fill=\"#6c727c\" font-size=\"11.5\">2013</text><line x1=\"184.2\" y1=\"240\" x2=\"184.2\" y2=\"244\" stroke=\"#3a3f4a\"/><text x=\"184.2\" y=\"258\" text-anchor=\"middle\" fill=\"#6c727c\" font-size=\"11.5\">2020</text><line x1=\"231.5\" y1=\"240\" x2=\"231.5\" y2=\"244\" stroke=\"#3a3f4a\"/><text x=\"231.5\" y=\"258\" text-anchor=\"middle\" fill=\"#6c727c\" font-size=\"11.5\">2026</text><line x1=\"308.2\" y1=\"240\" x2=\"308.2\" y2=\"244\" stroke=\"#3a3f4a\"/><text x=\"308.2\" y=\"258\" text-anchor=\"middle\" fill=\"#6c727c\" font-size=\"11.5\">Jul</text><line x1=\"373.1\" y1=\"240\" x2=\"373.1\" y2=\"244\" stroke=\"#3a3f4a\"/><text x=\"373.1\" y=\"258\" text-anchor=\"middle\" fill=\"#6c727c\" font-size=\"11.5\">Dec</text><path d=\"M58.2,30.6 L209.4,30.6 L209.4,31.1 L220.2,31.1 L220.2,43.9 L339.6,43.9 L339.6,50.9 L353.2,50.9 L353.2,63.9 L373.9,63.9 L373.9,67.5 L379.0,67.5 L379.0,68.7 L379.0,68.7 L379.0,97.6 L380.7,97.6 L380.7,98.3 L381.2,98.3 L381.2,98.3 L382.0,98.3 L382.0,202.5 L58.2,202.5 Z\" fill=\"url(#gap-diagonal)\"/><path d=\"M45.4,230.0 L58.2,230.0 L58.2,202.5\" fill=\"none\" stroke=\"#4c8dff\" stroke-width=\"2\" stroke-dasharray=\"2 4\" stroke-linecap=\"round\"/><line x1=\"58.2\" y1=\"202.5\" x2=\"382.0\" y2=\"202.5\" stroke=\"#4c8dff\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><path d=\"M45.4,30.6 L209.4,30.6 L209.4,31.1 L220.2,31.1 L220.2,43.9 L339.6,43.9 L339.6,50.9 L353.2,50.9 L353.2,63.9 L373.9,63.9 L373.9,67.5 L379.0,67.5 L379.0,68.7 L379.0,68.7 L379.0,97.6 L380.7,97.6 L380.7,98.3 L381.2,98.3 L381.2,98.3 L382.0,98.3\" fill=\"none\" stroke=\"#ff5a4e\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><circle cx=\"45.4\" cy=\"30.6\" r=\"4.5\" fill=\"#ff5a4e\" stroke=\"#0f1115\" stroke-width=\"2.5\"><title>1935 · Erdős &amp; Szekeres · 4</title></circle><circle cx=\"209.4\" cy=\"31.1\" r=\"4.5\" fill=\"#ff5a4e\" stroke=\"#0f1115\" stroke-width=\"2.5\"><title>16 Mar 2023 · Campos, Griffiths, Morris &amp; Sahasrabudhe · 4 − 2⁻⁷</title></circle><circle cx=\"220.2\" cy=\"43.9\" r=\"4.5\" fill=\"#ff5a4e\" stroke=\"#0f1115\" stroke-width=\"2.5\"><title>26 Jul 2024 · Gupta, Ndiaye, Norin &amp; Wei · 3.8</title></circle><path d=\"M339.6,45.3 L345.2,50.9 L339.6,56.5 L334.0,50.9 Z\" fill=\"#ff5a4e\" stroke=\"#0f1115\" stroke-width=\"2.5\"><title>13 Sep 2026 · Lu &amp; Wang · 3.69507</title></path><path d=\"M353.2,58.3 L358.8,63.9 L353.2,69.6 L347.6,63.9 Z\" fill=\"#ff5a4e\" stroke=\"#0f1115\" stroke-width=\"2.5\"><title>15 Oct 2026 · Zhao, Booth-Clibborn &amp; Schwahn · 3.4986238</title></path><circle cx=\"373.9\" cy=\"67.5\" r=\"4.5\" fill=\"#ff5a4e\" stroke=\"#0f1115\" stroke-width=\"2.5\"><title>3 Dec 2026 · Chen, Fan &amp; Wang · 3.4451</title></circle><circle cx=\"379.0\" cy=\"68.7\" r=\"4.5\" fill=\"#ff5a4e\" stroke=\"#0f1115\" stroke-width=\"2.5\"><title>15 Dec 2026 · Gu · 3.4271</title></circle><path d=\"M379.0,92.0 L384.7,97.6 L379.0,103.2 L373.4,97.6 Z\" fill=\"#ff5a4e\" stroke=\"#0f1115\" stroke-width=\"2.5\"><title>15 Dec 2026 · Sukhatankar / Swarm Math · 2.9921</title></path><path d=\"M380.7,92.6 L386.4,98.3 L380.7,103.9 L375.1,98.3 Z\" fill=\"#ff5a4e\" stroke=\"#0f1115\" stroke-width=\"2.5\"><title>19 Dec 2026 · Grenfell · e^1.092746 &lt; 2.982453</title></path><path d=\"M381.2,92.7 L386.8,98.3 L381.2,103.9 L375.5,98.3 Z\" fill=\"#ff5a4e\" stroke=\"#0f1115\" stroke-width=\"2.5\"><title>20 Dec 2026 · Xin · e^1.092548494 &lt; 2.9818637</title></path><circle cx=\"381.2\" cy=\"98.3\" r=\"9.5\" fill=\"none\" stroke=\"#ffc857\" stroke-width=\"2\"/><circle cx=\"58.2\" cy=\"202.5\" r=\"4.5\" fill=\"#4c8dff\" stroke=\"#0f1115\" stroke-width=\"2.5\"><title>1947 · Erdős · √2</title></circle><text x=\"360\" y=\"118.3\" text-anchor=\"end\" fill=\"#eef0f3\" font-size=\"13\" font-weight=\"600\">2.9819</text><text x=\"380\" y=\"220.5\" text-anchor=\"end\" fill=\"#8fb6ff\" font-size=\"13\" font-weight=\"600\">√2</text></svg>"
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 270\" role=\"img\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif\"><title>Diagonal: R(k,k) ≈ Cᵏ: red is the best upper bound over time, blue the best lower bound. Open: √2 ≤ C ≤ 2.9819.</title><defs><linearGradient id=\"gap-diagonal\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ff5a4e\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#4c8dff\" stop-opacity=\".22\"/></linearGradient></defs><rect x=\"128.9\" y=\"14\" width=\"102.6\" height=\"226\" fill=\"#ffffff\" fill-opacity=\".03\"/><line x1=\"40\" y1=\"230.0\" x2=\"382\" y2=\"230.0\" stroke=\"#232730\"/><text x=\"32\" y=\"234.0\" text-anchor=\"end\" fill=\"#6c727c\" font-size=\"12\">1</text><line x1=\"40\" y1=\"163.6\" x2=\"382\" y2=\"163.6\" stroke=\"#232730\"/><text x=\"32\" y=\"167.6\" text-anchor=\"end\" fill=\"#6c727c\" font-size=\"12\">2</text><line x1=\"40\" y1=\"97.1\" x2=\"382\" y2=\"97.1\" stroke=\"#232730\"/><text x=\"32\" y=\"101.1\" text-anchor=\"end\" fill=\"#6c727c\" font-size=\"12\">3</text><line x1=\"40\" y1=\"30.6\" x2=\"382\" y2=\"30.6\" stroke=\"#232730\"/><text x=\"32\" y=\"34.6\" text-anchor=\"end\" fill=\"#6c727c\" font-size=\"12\">4</text><line x1=\"40\" y1=\"240\" x2=\"382\" y2=\"240\" stroke=\"#3a3f4a\"/><line x1=\"61.4\" y1=\"240\" x2=\"61.4\" y2=\"244\" stroke=\"#3a3f4a\"/><text x=\"61.4\" y=\"258\" text-anchor=\"middle\" fill=\"#6c727c\" font-size=\"11.5\">1950</text><line x1=\"93.6\" y1=\"240\" x2=\"93.6\" y2=\"244\" stroke=\"#3a3f4a\"/><text x=\"93.6\" y=\"258\" text-anchor=\"middle\" fill=\"#6c727c\" font-size=\"11.5\">1980</text><line x1=\"128.9\" y1=\"240\" x2=\"128.9\" y2=\"244\" stroke=\"#3a3f4a\"/><text x=\"128.9\" y=\"258\" text-anchor=\"middle\" fill=\"#6c727c\" font-size=\"11.5\">2013</text><line x1=\"184.2\" y1=\"240\" x2=\"184.2\" y2=\"244\" stroke=\"#3a3f4a\"/><text x=\"184.2\" y=\"258\" text-anchor=\"middle\" fill=\"#6c727c\" font-size=\"11.5\">2020</text><line x1=\"231.5\" y1=\"240\" x2=\"231.5\" y2=\"244\" stroke=\"#3a3f4a\"/><text x=\"231.5\" y=\"258\" text-anchor=\"middle\" fill=\"#6c727c\" font-size=\"11.5\">2026</text><line x1=\"308.2\" y1=\"240\" x2=\"308.2\" y2=\"244\" stroke=\"#3a3f4a\"/><text x=\"308.2\" y=\"258\" text-anchor=\"middle\" fill=\"#6c727c\" font-size=\"11.5\">Jul</text><line x1=\"373.1\" y1=\"240\" x2=\"373.1\" y2=\"244\" stroke=\"#3a3f4a\"/><text x=\"373.1\" y=\"258\" text-anchor=\"middle\" fill=\"#6c727c\" font-size=\"11.5\">Dec</text><path d=\"M58.2,30.6 L209.4,30.6 L209.4,31.1 L339.6,31.1 L339.6,50.9 L353.2,50.9 L353.2,63.9 L379.0,63.9 L379.0,97.6 L380.7,97.6 L380.7,98.3 L381.2,98.3 L381.2,98.3 L382.0,98.3 L382.0,202.5 L58.2,202.5 Z\" fill=\"url(#gap-diagonal)\"/><path d=\"M45.4,230.0 L58.2,230.0 L58.2,202.5\" fill=\"none\" stroke=\"#4c8dff\" stroke-width=\"2\" stroke-dasharray=\"2 4\" stroke-linecap=\"round\"/><line x1=\"58.2\" y1=\"202.5\" x2=\"382.0\" y2=\"202.5\" stroke=\"#4c8dff\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><path d=\"M45.4,30.6 L209.4,30.6 L209.4,31.1 L339.6,31.1 L339.6,50.9 L353.2,50.9 L353.2,63.9 L379.0,63.9 L379.0,97.6 L380.7,97.6 L380.7,98.3 L381.2,98.3 L381.2,98.3 L382.0,98.3\" fill=\"none\" stroke=\"#ff5a4e\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><circle cx=\"45.4\" cy=\"30.6\" r=\"4.5\" fill=\"#ff5a4e\" stroke=\"#0f1115\" stroke-width=\"2.5\"><title>1935 · Erdős &amp; Szekeres · 4</title></circle><circle cx=\"209.4\" cy=\"31.1\" r=\"4.5\" fill=\"#ff5a4e\" stroke=\"#0f1115\" stroke-width=\"2.5\"><title>16 Mar 2023 · Campos, Griffiths, Morris &amp; Sahasrabudhe · 4 − 2⁻⁷</title></circle><path d=\"M339.6,45.3 L345.2,50.9 L339.6,56.5 L334.0,50.9 Z\" fill=\"#ff5a4e\" stroke=\"#0f1115\" stroke-width=\"2.5\"><title>13 Sep 2026 · Lu &amp; Wang · 3.69507</title></path><path d=\"M353.2,58.3 L358.8,63.9 L353.2,69.6 L347.6,63.9 Z\" fill=\"#ff5a4e\" stroke=\"#0f1115\" stroke-width=\"2.5\"><title>15 Oct 2026 · Zhao, Booth-Clibborn &amp; Schwahn · 3.4986238</title></path><path d=\"M379.0,92.0 L384.7,97.6 L379.0,103.2 L373.4,97.6 Z\" fill=\"#ff5a4e\" stroke=\"#0f1115\" stroke-width=\"2.5\"><title>15 Dec 2026 · Sukhatankar / Swarm Math · 2.9921</title></path><path d=\"M380.7,92.6 L386.4,98.3 L380.7,103.9 L375.1,98.3 Z\" fill=\"#ff5a4e\" stroke=\"#0f1115\" stroke-width=\"2.5\"><title>19 Dec 2026 · Grenfell · e^1.092746 &lt; 2.982453</title></path><path d=\"M381.2,92.7 L386.8,98.3 L381.2,103.9 L375.5,98.3 Z\" fill=\"#ff5a4e\" stroke=\"#0f1115\" stroke-width=\"2.5\"><title>20 Dec 2026 · Xin · e^1.092548494 &lt; 2.9818637</title></path><circle cx=\"381.2\" cy=\"98.3\" r=\"9.5\" fill=\"none\" stroke=\"#ffc857\" stroke-width=\"2\"/><circle cx=\"58.2\" cy=\"202.5\" r=\"4.5\" fill=\"#4c8dff\" stroke=\"#0f1115\" stroke-width=\"2.5\"><title>1947 · Erdős · √2</title></circle><text x=\"360\" y=\"118.3\" text-anchor=\"end\" fill=\"#eef0f3\" font-size=\"13\" font-weight=\"600\">2.9819</text><text x=\"380\" y=\"220.5\" text-anchor=\"end\" fill=\"#8fb6ff\" font-size=\"13\" font-weight=\"600\">√2</text></svg>"
   },
   {
    "id": "r3t",
@@ -878,14 +789,14 @@ window.RAMSEY = {
    "kind": "upper",
    "claim": "C_R\\le\\exp(1.092548494432196)<2.9818636603802120",
    "title": "A retuned pooled-price certificate for the diagonal Ramsey descent",
-   "url": "https://github.com/jackal092927/awesome-ramsey-numbers/blob/main/ours/README.md",
+   "url": "https://github.com/jackal092927/diagonal-ramsey-upper-bound",
    "note": "Refines the grid and the early offers of Grenfell's third revision and keeps its price table. The complete Lean link uses the standard axioms and eight native checks. No starting k is given.",
    "publication": "Project",
    "conditional": false,
    "lean": {
-    "declaration": "Tuned.final_bound",
-    "trust": "native (8)",
-    "status": "release pending"
+    "status": "Standard + 8 native checks",
+    "url": "https://github.com/jackal092927/diagonal-ramsey-upper-bound/blob/6fa39aeb631669a65641da598b35d0e92e7377bf/lean/FinalBound.lean",
+    "declaration": "Tuned.final_bound"
    }
   },
   {
