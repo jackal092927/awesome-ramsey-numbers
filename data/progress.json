@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21",
+  "updated": "2026-12-22",
   "series": [
     {
       "id": "diagonal-upper",
@@ -36,7 +36,8 @@
       "points": [
         {"ref": "erdos", "first": "1947", "value": 1.4142135623730951, "text": "√2", "short": "Erdős", "gain": "First exponential lower bound"},
         {"ref": "spencer", "first": "1975", "value": 1.4142135623730951, "text": "√2", "short": "Spencer", "gain": "Leading factor doubled", "dating": "Doubles the leading factor. The base is unchanged."},
-        {"ref": "gu-lower", "first": "2026-12-15", "value": 1.4142135623730951, "text": "√2", "short": "Gu", "gain": "Lower-order terms sharpened", "dating": "aiXiv v1. Sharpens the lower-order terms. The base is unchanged."}
+        {"ref": "gu-lower", "first": "2026-12-15", "value": 1.4142135623730951, "text": "√2", "short": "Gu", "gain": "Lower-order terms sharpened", "dating": "aiXiv v1. Sharpens the lower-order terms. The base is unchanged."},
+        {"ref": "xin-lower", "first": "2026-12-22", "value": 1.4142135623730951, "text": "√2", "short": "Xin", "gain": "Constant term raised by 0.148", "dating": "Public repository created on 22 December 2026. Raises the additive constant of Gu's preprint by 1 + log ξ ≈ 0.148. The base is unchanged."}
       ]
     },
     {

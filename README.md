@@ -8,10 +8,10 @@
 
 <!-- badges:start -->
 ![record: C ≤ 2.9819](https://img.shields.io/badge/record-C%20%E2%89%A4%202.9819-ff5a4e?style=for-the-badge&labelColor=1b1e24)
-![results tracked: 59](https://img.shields.io/badge/results%20tracked-59-4c8dff?style=for-the-badge&labelColor=1b1e24)
-![Lean pins: 13](https://img.shields.io/badge/Lean%20pins-13-4c8dff?style=for-the-badge&labelColor=1b1e24)
+![results tracked: 60](https://img.shields.io/badge/results%20tracked-60-4c8dff?style=for-the-badge&labelColor=1b1e24)
+![Lean pins: 14](https://img.shields.io/badge/Lean%20pins-14-4c8dff?style=for-the-badge&labelColor=1b1e24)
 ![graph replays: 5](https://img.shields.io/badge/graph%20replays-5-4c8dff?style=for-the-badge&labelColor=1b1e24)
-![updated: 2026-12-21](https://img.shields.io/badge/updated-2026--12--21-3a3f4a?style=for-the-badge&labelColor=1b1e24)
+![updated: 2026-12-22](https://img.shields.io/badge/updated-2026--12--22-3a3f4a?style=for-the-badge&labelColor=1b1e24)
 <!-- badges:end -->
 
 [**Website**](https://jackal092927.github.io/awesome-ramsey-numbers/) · [Bounds](diagonal/README.md) · [Lean proofs](formalizations/README.md) · [Graph checks](certificates/README.md) · [Contribute](CONTRIBUTING.md)
@@ -47,6 +47,7 @@ First public | Lower bound on $C$ | What changed | Result | Evidence
 --- | --- | --- | --- | ---
 1947 | $\sqrt2$ | First exponential lower bound | [Erdős](https://doi.org/10.1090/S0002-9904-1947-08785-1) | Journal
 1975 | $\sqrt2$ | Leading factor doubled | [Spencer](https://doi.org/10.1016/0097-3165(75)90071-0) | Journal
+22 Dec 2026 | $\sqrt2$ | Constant term raised by 0.148 | [Xin](https://github.com/jackal092927/diagonal-ramsey-lower-bound) · this project | Project · [Lean](https://github.com/jackal092927/diagonal-ramsey-lower-bound/blob/91eeeb101b6b82967157bcff8e87a8c022c212d3/Round2/Ramsey.lean)
 
 Not yet refereed or checked in Lean, so not in the table or the charts: [Gu](https://aixiv.online/abs/2612.04790) √2 (15 Dec 2026, preprint).
 
@@ -60,7 +61,7 @@ The current record $e^{1.092548494432196}<2.9818636603802120$ gives $R(k,k)\le 2
 
 <img src="assets/meet.svg" width="100%" alt="Three step charts of the best upper and lower bounds over time, for the diagonal Ramsey base, for R(3,t) and for R(4,t).">
 
-- **Diagonal.** $\sqrt2\le C\le 2.9819$. Every lower-bound improvement since 1947 changed only the factor in front of $2^{k/2}$, most recently [Spencer](https://doi.org/10.1016/0097-3165(75)90071-0) in 1975.
+- **Diagonal.** $\sqrt2\le C\le 2.9819$. Every lower-bound improvement since 1947 changed only the factor in front of $2^{k/2}$, most recently [Xin](https://github.com/jackal092927/diagonal-ramsey-lower-bound) in December 2026.
 - **$R(3,t)$.** $(1/2+o(1))\,t^2/\log t\le R(3,t)\le(1+o(1))\,t^2/\log t$. The lower constant has doubled since 2013. Shearer's upper constant has stood since 1983.
 - **$R(4,t)$.** The lower bound rose from $t^3/(\log t)^4$ in 2023 to $t^3/(\log t)^{2+o(1)}$ in October 2026, and [Shangguan](https://arxiv.org/abs/2612.25127v1) reached $\Omega(t^3/(\log t)^2)$ on 15 Dec 2026. That meets the 1980 upper bound of Ajtai, Komlós and Szemerédi up to a constant factor.
 <!-- meet:end -->
@@ -74,6 +75,7 @@ The maintainers' own results are listed with the same evidence labels as everyon
 
 Date | Result | Status | Source
 --- | --- | --- | ---
+22 Dec 2026 | $R(k,k)>\tfrac{\sqrt2}{e}2^{k/2}\big(k+\tfrac12\log k+\tfrac12\log(2\pi)-2+\log\tfrac{17}{40}\big)$ | [Lean](https://github.com/jackal092927/diagonal-ramsey-lower-bound/blob/91eeeb101b6b82967157bcff8e87a8c022c212d3/Round2/Ramsey.lean), standard axioms | [A constant-term improvement of the diagonal Ramsey lower bound, verified in Lean 4](https://github.com/jackal092927/diagonal-ramsey-lower-bound)
 20 Dec 2026 | $C_R\le\exp(1.092548494432196)<2.9818636603802120$ | [Lean](https://github.com/jackal092927/diagonal-ramsey-upper-bound/blob/6fa39aeb631669a65641da598b35d0e92e7377bf/lean/FinalBound.lean), standard + 8 native checks | [A retuned pooled-price certificate for the diagonal Ramsey descent](https://github.com/jackal092927/diagonal-ramsey-upper-bound)
 5 Sep 2026 | $O(2^K K\log(K/\eta))$ | Preprint | [Quantum Query Algorithms for the Constructive Diagonal Ramsey Theorem](https://arxiv.org/abs/2609.05812)
 30 Aug 2026 | $R(k,k)\le 3.780685290^{k+o(k)}$ | Conditional | [A Computer-Assisted Retained-Spine Bound for Diagonal Ramsey Numbers](https://github.com/jackal092927/ramsey-bounds-reproducible)

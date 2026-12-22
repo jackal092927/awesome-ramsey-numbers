@@ -134,5 +134,16 @@
     "review": "audit output inspected",
     "audit": "audit/first-build/statement.log",
     "replayed": false
+  },
+  {
+    "id": "xin-lower",
+    "repository": "jackal092927/diagonal-ramsey-lower-bound",
+    "commit": "91eeeb101b6b82967157bcff8e87a8c022c212d3",
+    "path": "Round2/Ramsey.lean",
+    "declaration": "Round2.diagonal_ramsey_fixed",
+    "trust": "standard",
+    "review": "audit output inspected",
+    "audit": "audit/axioms.log",
+    "replayed": false
   }
 ]

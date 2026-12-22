@@ -4,6 +4,20 @@
 
 The maintainers' own results appear in the index with the same labels as everyone else's. None of them has been refereed or independently reviewed by a mathematician. A conditional result depends on statements that this project has not proved, and the chart never counts it as a record.
 
+## A larger constant term in the diagonal lower bound · 22 December 2026
+
+[Repository](https://github.com/jackal092927/diagonal-ramsey-lower-bound) · [Paper (PDF)](https://github.com/jackal092927/diagonal-ramsey-lower-bound/blob/main/paper/main.pdf) · Cheng Xin
+
+For all sufficiently large $k$,
+
+$$
+R(k,k)>\frac{\sqrt2}{e}\,2^{k/2}\Bigl(k+\tfrac12\log k+\tfrac12\log(2\pi)-2+\log\tfrac{17}{40}\Bigr),
+$$
+
+and the liminf of $eR(k,k)/(\sqrt2\,2^{k/2})-k-\tfrac12\log k$ is at least $\tfrac12\log(2\pi)-2+\log\xi\approx-1.93293$, with $\xi\approx0.42662$. Gu's December preprint gives $\tfrac12\log(2\pi)-3\approx-2.08106$, so the additive constant rises by $1+\log\xi\approx0.148$. The base $\sqrt2$ and the coefficient of $\log k$ are unchanged. The argument builds on Gu's recolouring method. It adds a stopping rule that counts repeated random labels on tree links and replaces whole branches by single cliques.
+
+The Lean library has 126 modules for Lean 4.29.1 and Mathlib. `Round2.diagonal_ramsey_fixed` and `Round2.diagonal_ramsey_liminf` are stated for the least $n$ such that every `SimpleGraph (Fin n)` has a $k$-clique or an independent $k$-set. All declarations depend only on `propext`, `Classical.choice` and `Quot.sound`, with no `native_decide`. The library was built from source and replayed twice by `leanchecker`.
+
 ## A diagonal upper bound below 2.981864 · 20 December 2026
 
 [Repository](https://github.com/jackal092927/diagonal-ramsey-upper-bound) · [Paper (PDF)](https://github.com/jackal092927/diagonal-ramsey-upper-bound/blob/main/paper/main.pdf) · Cheng Xin. An arXiv version will follow.
