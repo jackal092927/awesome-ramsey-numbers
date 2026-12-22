@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-labelledby="t d" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
 <title id="t">Diagonal Ramsey bounds: the best upper bound on C fell from 4 to 2.9819, the lower bound is √2</title>
-<desc id="d">Step chart of the best known upper and lower bounds on the limsup of R(k,k)^(1/k). The upper bound falls from 4 (Erdős and Szekeres, 1935) to 2.9819 (This project, 20 Dec 2026). The lower bound √2 dates from Erdős in 1947.</desc>
+<desc id="d">Step chart of the best known upper and lower bounds on the limsup of R(k,k)^(1/k). The upper bound falls from 4 (Erdős and Szekeres, 1935) to 2.9819 (This project, 22 Dec 2026). The lower bound √2 dates from Erdős in 1947.</desc>
 <style>
 .ink{fill:#eef0f3}.sub{fill:#9aa1ab}.dim{fill:#6c727c}.grid{stroke:#232730;stroke-width:1}
 .v{font-weight:700;fill:#eef0f3}.n{fill:#9aa1ab}.b{fill:#8fb6ff}.o{fill:#ffd88a}
@@ -55,12 +55,12 @@
 <line x1="687.2" y1="548" x2="687.2" y2="553" stroke="#3a3f4a"/><text x="687.2" y="570" text-anchor="middle" class="dim" font-size="13">Nov</text>
 <line x1="916.8" y1="548" x2="916.8" y2="553" stroke="#3a3f4a"/><text x="916.8" y="570" text-anchor="middle" class="dim" font-size="13">8 Dec</text>
 <line x1="1070.4" y1="548" x2="1070.4" y2="553" stroke="#3a3f4a"/><text x="1070.4" y="570" text-anchor="middle" class="dim" font-size="13">15 Dec</text>
-<path d="M102.4,224.4 L271.6,224.4 L271.6,225.3 L563.2,225.3 L563.2,256.3 L644.2,256.3 L644.2,276.8 L1070.4,276.8 L1070.4,329.6 L1158.2,329.6 L1158.2,330.6 L1180.1,330.6 L1180.1,330.7 L1224.0,330.7 L1224.0,494.3 L102.4,494.3 Z" fill="url(#gap)" class="fade" style="animation-delay:3.60s"/>
+<path d="M102.4,224.4 L271.6,224.4 L271.6,225.3 L563.2,225.3 L563.2,256.3 L644.2,256.3 L644.2,276.8 L1070.4,276.8 L1070.4,329.6 L1158.2,329.6 L1158.2,330.6 L1224.0,330.6 L1224.0,330.7 L1224.0,330.7 L1224.0,494.3 L102.4,494.3 Z" fill="url(#gap)" class="fade" style="animation-delay:3.60s"/>
 <path d="M102.4,537.6 L102.4,494.3 L1224.0,494.3" fill="none" stroke="#4c8dff" stroke-width="2.5" stroke-linejoin="round" class="trace" style="--len:1189"/>
 <path d="M78.1,537.6 L102.4,537.6" fill="none" stroke="#4c8dff" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round" class="fade" style="animation-delay:0.40s"/>
-<path d="M78.1,224.4 L271.6,224.4 L271.6,225.3 L563.2,225.3 L563.2,256.3 L644.2,256.3 L644.2,276.8 L1070.4,276.8 L1070.4,329.6 L1158.2,329.6 L1158.2,330.6 L1180.1,330.6 L1180.1,330.7 L1224.0,330.7" fill="none" stroke="#ff5a4e" stroke-opacity="0.08" stroke-width="12" stroke-linejoin="round" stroke-linecap="round" class="trace" style="--len:1252"/>
-<path d="M78.1,224.4 L271.6,224.4 L271.6,225.3 L563.2,225.3 L563.2,256.3 L644.2,256.3 L644.2,276.8 L1070.4,276.8 L1070.4,329.6 L1158.2,329.6 L1158.2,330.6 L1180.1,330.6 L1180.1,330.7 L1224.0,330.7" fill="none" stroke="#ff5a4e" stroke-opacity="0.18" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" class="trace" style="--len:1252"/>
-<path d="M78.1,224.4 L271.6,224.4 L271.6,225.3 L563.2,225.3 L563.2,256.3 L644.2,256.3 L644.2,276.8 L1070.4,276.8 L1070.4,329.6 L1158.2,329.6 L1158.2,330.6 L1180.1,330.6 L1180.1,330.7 L1224.0,330.7" fill="none" stroke="#ff5a4e" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" class="trace" style="--len:1252"/>
+<path d="M78.1,224.4 L271.6,224.4 L271.6,225.3 L563.2,225.3 L563.2,256.3 L644.2,256.3 L644.2,276.8 L1070.4,276.8 L1070.4,329.6 L1158.2,329.6 L1158.2,330.6 L1224.0,330.6 L1224.0,330.7 L1224.0,330.7" fill="none" stroke="#ff5a4e" stroke-opacity="0.08" stroke-width="12" stroke-linejoin="round" stroke-linecap="round" class="trace" style="--len:1252"/>
+<path d="M78.1,224.4 L271.6,224.4 L271.6,225.3 L563.2,225.3 L563.2,256.3 L644.2,256.3 L644.2,276.8 L1070.4,276.8 L1070.4,329.6 L1158.2,329.6 L1158.2,330.6 L1224.0,330.6 L1224.0,330.7 L1224.0,330.7" fill="none" stroke="#ff5a4e" stroke-opacity="0.18" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" class="trace" style="--len:1252"/>
+<path d="M78.1,224.4 L271.6,224.4 L271.6,225.3 L563.2,225.3 L563.2,256.3 L644.2,256.3 L644.2,276.8 L1070.4,276.8 L1070.4,329.6 L1158.2,329.6 L1158.2,330.6 L1224.0,330.6 L1224.0,330.7 L1224.0,330.7" fill="none" stroke="#ff5a4e" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" class="trace" style="--len:1252"/>
 <path d="M1092.3,310.8 L1098.3,316.8 L1092.3,322.8 L1086.3,316.8 Z" fill="#0f1115" stroke="#9aa1ab" stroke-width="1.6" class="pop" style="animation-delay:3.82s"/>
 <path d="M1114.3,311.9 L1120.3,317.9 L1114.3,323.9 L1108.3,317.9 Z" fill="#0f1115" stroke="#9aa1ab" stroke-width="1.6" class="pop" style="animation-delay:3.88s"/>
 <path d="M1136.2,279.2 L1142.2,285.2 L1136.2,291.2 L1130.2,285.2 Z" fill="#0f1115" stroke="#9aa1ab" stroke-width="1.6" class="pop" style="animation-delay:3.94s"/>
@@ -73,10 +73,10 @@
 <path d="M644.2,269.3 L651.7,276.8 L644.2,284.3 L636.7,276.8 Z" fill="#ff5a4e" stroke="#0f1115" stroke-width="2.5" class="pop" style="animation-delay:2.18s"/>
 <path d="M1070.4,322.1 L1077.9,329.6 L1070.4,337.1 L1062.9,329.6 Z" fill="#ff5a4e" stroke="#0f1115" stroke-width="2.5" class="pop" style="animation-delay:3.56s"/>
 <path d="M1158.2,323.1 L1165.7,330.6 L1158.2,338.1 L1150.7,330.6 Z" fill="#ff5a4e" stroke="#0f1115" stroke-width="2.5" class="pop" style="animation-delay:3.81s"/>
-<path d="M1180.1,323.2 L1187.6,330.7 L1180.1,338.2 L1172.6,330.7 Z" fill="#ff5a4e" stroke="#0f1115" stroke-width="2.5" class="pop" style="animation-delay:3.87s"/>
-<circle cx="1180.1" cy="330.7" r="12.5" fill="none" stroke="#ffc857" stroke-width="2" class="pop" style="animation-delay:3.97s"/>
-<g class="fade" style="animation-delay:3.97s"><text x="1170.1" y="369.7" text-anchor="end" class="v" style="font-size:24px">2.9819</text><text x="1170.1" y="387.7" text-anchor="end" class="o" style="font-size:13px">This project, 20 Dec</text></g>
-<g class="fade" style="animation-delay:3.66s"><text x="1060.4" y="301.6" text-anchor="end" class="v" style="font-size:16px">2.9921</text><text x="1060.4" y="319.6" text-anchor="end" class="n" style="font-size:13px">Swarm Math</text></g>
+<path d="M1224.0,323.2 L1231.5,330.7 L1224.0,338.2 L1216.5,330.7 Z" fill="#ff5a4e" stroke="#0f1115" stroke-width="2.5" class="pop" style="animation-delay:4.00s"/>
+<circle cx="1224.0" cy="330.7" r="12.5" fill="none" stroke="#ffc857" stroke-width="2" class="pop" style="animation-delay:4.10s"/>
+<g class="fade" style="animation-delay:4.10s"><text x="1214.0" y="369.7" text-anchor="end" class="v" style="font-size:24px">2.9819</text><text x="1214.0" y="387.7" text-anchor="end" class="o" style="font-size:13px">This project, 22 Dec</text></g>
+<g class="fade" style="animation-delay:3.66s"><text x="1060.4" y="355.6" text-anchor="end" class="v" style="font-size:16px">2.9921</text><text x="1060.4" y="373.6" text-anchor="end" class="n" style="font-size:13px">Swarm Math</text></g>
 <g class="fade" style="animation-delay:2.28s"><text x="654.2" y="302.8" text-anchor="start" class="v" style="font-size:16px">3.4987</text><text x="654.2" y="320.8" text-anchor="start" class="n" style="font-size:13px">Zhao et al.</text></g>
 <g class="fade" style="animation-delay:1.99s"><text x="573.2" y="228.3" text-anchor="start" class="v" style="font-size:16px">3.6951</text><text x="573.2" y="246.3" text-anchor="start" class="n" style="font-size:13px">Lu &amp; Wang</text></g>
 <g class="fade" style="animation-delay:1.06s"><text x="281.6" y="251.3" text-anchor="start" class="v" style="font-size:16px">3.9922</text><text x="281.6" y="269.3" text-anchor="start" class="n" style="font-size:13px">Campos et al.</text></g>
